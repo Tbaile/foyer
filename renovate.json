@@ -7,6 +7,12 @@
         {
             "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
             "groupName": "vite-plus"
+        },
+        {
+            "description": "npm follows the version bundled with the Node in .nvmrc",
+            "matchDepTypes": ["packageManager"],
+            "matchPackageNames": ["npm"],
+            "enabled": false
         }
     ]
 }

@@ -12,3 +12,21 @@
 @source '../../storage/framework/views/*.php';
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --elevation-0: var(--color-white);
+    --elevation-1: var(--color-gray-50);
+    --text-tertiary-neutral: var(--color-gray-600);
+}
+
+.dark {
+    --elevation-0: var(--color-gray-950);
+    --elevation-1: var(--color-gray-900);
+    --text-tertiary-neutral: var(--color-gray-400);
+}
+
+@theme inline {
+    --color-elevation-0: var(--elevation-0);
+    --color-elevation-1: var(--elevation-1);
+    --text-color-tertiary-neutral: var(--text-tertiary-neutral);
+}

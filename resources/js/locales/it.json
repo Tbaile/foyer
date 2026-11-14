@@ -1,0 +1,18 @@
+{
+    "login": {
+        "title": "Accedi",
+        "description": "Accedi a Foyer con indirizzo email e password.",
+        "error_title": "Impossibile accedere",
+        "email": "Indirizzo email",
+        "email_placeholder": "es. nome{'@'}example.com",
+        "password": "Password",
+        "show_password": "Mostra password",
+        "hide_password": "Nascondi password",
+        "sign_in": "Accedi"
+    },
+    "dashboard": {
+        "title": "Dashboard",
+        "sign_out": "Esci",
+        "account": "Account"
+    }
+}

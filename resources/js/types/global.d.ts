@@ -1,5 +1,6 @@
 import type { Directive } from 'vue';
 import type { Auth } from '@/types/auth';
+import type { DatetimeSchema, MessageSchema, NumberSchema } from '@/i18n';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -18,11 +19,19 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             name: string;
+            locale: string;
             auth: Auth;
             sidebarOpen: boolean;
             [key: string]: unknown;
         };
     }
+}
+
+// Autocompletes t(), d() and n() keys from the English files (unknown keys still compile; vue-i18n warns at runtime)
+declare module 'vue-i18n' {
+    export interface DefineLocaleMessage extends MessageSchema {}
+    export interface DefineDateTimeFormat extends DatetimeSchema {}
+    export interface DefineNumberFormat extends NumberSchema {}
 }
 
 declare module 'vue' {

@@ -1,0 +1,18 @@
+{
+    "login": {
+        "title": "Sign in",
+        "description": "Sign in to Foyer with your email address and password.",
+        "error_title": "Cannot sign in",
+        "email": "Email address",
+        "email_placeholder": "e.g. name{'@'}example.com",
+        "password": "Password",
+        "show_password": "Show password",
+        "hide_password": "Hide password",
+        "sign_in": "Sign in"
+    },
+    "dashboard": {
+        "title": "Dashboard",
+        "sign_out": "Sign out",
+        "account": "Account"
+    }
+}

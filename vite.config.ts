@@ -1,9 +1,11 @@
 import inertia from '@inertiajs/vite';
+import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+import { resolve } from 'node:path';
 
 export default defineConfig({
     plugins: lazyPlugins(() => [
@@ -20,6 +22,9 @@ export default defineConfig({
                     includeAbsolute: false,
                 },
             },
+        }),
+        VueI18nPlugin({
+            include: resolve(import.meta.dirname, 'resources/js/locales/**'),
         }),
         wayfinder({
             formVariants: true,

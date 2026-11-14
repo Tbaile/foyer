@@ -19,6 +19,7 @@
         "brianium/paratest": "~7.27.5",
         "fakerphp/faker": "^1.24",
         "larastan/larastan": "^3.9",
+        "laravel-lang/common": "^6.9",
         "laravel/boost": "^2.2",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",

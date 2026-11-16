@@ -1,0 +1,21 @@
+# Local dev database. Credentials come from Laravel's .env, which Compose reads automatically.
+services:
+  pgsql:
+    image: postgres:18-alpine
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${DB_USERNAME}", "-d", "${DB_DATABASE}"]
+      interval: 2s
+      retries: 15
+    volumes:
+      # Postgres 18+ images expect the mount at /var/lib/postgresql, not /data.
+      - pgsql:/var/lib/postgresql
+      - ./docker/pgsql/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql
+
+volumes:
+  pgsql:

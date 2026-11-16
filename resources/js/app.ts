@@ -1,8 +1,16 @@
-import { config } from '@fortawesome/fontawesome-svg-core';
+import { config, library } from '@fortawesome/fontawesome-svg-core';
+import {
+    faCircleExclamation,
+    faEye,
+    faEyeSlash,
+    faXmark,
+} from '@fortawesome/free-solid-svg-icons';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { createAppI18n } from '@/i18n';
 
 config.autoAddCss = false;
+// @nethesis/vue-components references these by name (['fas', '...']), so they must be in the library on server and client.
+library.add(faCircleExclamation, faEye, faEyeSlash, faXmark);
 
 const appName = import.meta.env.VITE_APP_NAME || 'Foyer';
 

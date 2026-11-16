@@ -30,6 +30,13 @@ export default defineConfig({
             formVariants: true,
         }),
     ]),
+    ssr: {
+        // vue-fontawesome ships CJS without "exports": left external, Node loads a second svg-core instance whose icon library is empty.
+        noExternal: [
+            '@nethesis/vue-components',
+            '@fortawesome/vue-fontawesome',
+        ],
+    },
     server: {
         watch: {
             ignored: [
@@ -68,6 +75,7 @@ export default defineConfig({
         ignorePatterns: [
             '.github/**',
             'composer.json',
+            'compose.yaml',
             'resources/js/components/ui/*',
             'resources/views/mail/*',
         ],

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Actions\Auth\AuthenticateUserAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
@@ -23,9 +24,9 @@ class LoginController extends Controller
     /**
      * Sign the user in.
      */
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(LoginRequest $request, AuthenticateUserAction $authenticateUser): RedirectResponse
     {
-        $request->authenticate();
+        $authenticateUser->handle($request->validated('email'), $request->validated('password'), $request->ip());
 
         $request->session()->regenerate();
 

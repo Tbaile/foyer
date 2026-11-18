@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Actions\Auth\ChangePasswordAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ChangePasswordRequest;
 use Illuminate\Http\RedirectResponse;
@@ -21,12 +22,9 @@ class PasswordController extends Controller
     /**
      * Replace the signed in user's password, temporary or not.
      */
-    public function update(ChangePasswordRequest $request): RedirectResponse
+    public function update(ChangePasswordRequest $request, ChangePasswordAction $changePassword): RedirectResponse
     {
-        $request->user()->forceFill([
-            'password' => $request->validated('password'),
-            'must_change_password' => false,
-        ])->save();
+        $changePassword->handle($request->user(), $request->validated('password'));
 
         return to_route('dashboard');
     }

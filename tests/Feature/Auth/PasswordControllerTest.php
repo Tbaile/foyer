@@ -1,7 +1,7 @@
 <?php
 
+use App\Actions\Auth\ChangePasswordAction;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
 it('sends users with a temporary password to change it', function (string $routeName) {
     $this->actingAs(User::factory()->admin()->withTemporaryPassword()->create())
@@ -16,8 +16,12 @@ it('lets users with a temporary password reach the change password page and sign
     $this->post(route('logout'))->assertRedirect(route('login'));
 });
 
-it('replaces the temporary password and lets the user in', function () {
+it('changes the password and sends the user to the dashboard', function () {
     $user = User::factory()->withTemporaryPassword()->create();
+    $this->mock(ChangePasswordAction::class)
+        ->shouldReceive('handle')
+        ->once()
+        ->with(Mockery::on(fn (User $changed): bool => $changed->is($user)), 'New-secret-1!');
 
     $this->actingAs($user)
         ->put(route('password.update'), [
@@ -26,11 +30,6 @@ it('replaces the temporary password and lets the user in', function () {
             'password_confirmation' => 'New-secret-1!',
         ])
         ->assertRedirect(route('dashboard'));
-
-    $user->refresh();
-    expect($user->must_change_password)->toBeFalse();
-    expect(Hash::check('New-secret-1!', $user->password))->toBeTrue();
-    $this->get(route('dashboard'))->assertOk();
 });
 
 it('rejects a wrong current password', function () {

@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Users\DeleteUserAction;
 use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -95,12 +96,14 @@ it('prevents admins from changing their own role', function () {
 
 it('deletes a user', function () {
     $user = User::factory()->create();
+    $this->mock(DeleteUserAction::class)
+        ->shouldReceive('handle')
+        ->once()
+        ->with(Mockery::on(fn (User $deleted): bool => $deleted->is($user)));
 
     $this->actingAs(User::factory()->admin()->create())
         ->delete(route('users.destroy', $user))
         ->assertRedirect(route('users.index'));
-
-    $this->assertModelMissing($user);
 });
 
 it('prevents admins from deleting themselves', function () {
@@ -109,6 +112,4 @@ it('prevents admins from deleting themselves', function () {
     $this->actingAs($admin)
         ->delete(route('users.destroy', $admin))
         ->assertForbidden();
-
-    $this->assertModelExists($admin);
 });

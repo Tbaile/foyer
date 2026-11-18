@@ -3,11 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Users\CreateUserAction;
+use App\Actions\Users\DeleteUserAction;
 use App\Actions\Users\UpdateUserAction;
+use App\Http\Requests\DeleteUserRequest;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -48,11 +49,9 @@ class UserController extends Controller
     /**
      * Delete a user, except the signed in one.
      */
-    public function destroy(Request $request, User $user): RedirectResponse
+    public function destroy(DeleteUserRequest $request, User $user, DeleteUserAction $deleteUser): RedirectResponse
     {
-        abort_if($user->is($request->user()), 403);
-
-        $user->delete();
+        $deleteUser->handle($user);
 
         return to_route('users.index');
     }

@@ -41,6 +41,7 @@ class HandleInertiaRequests extends Middleware
             'locale' => app()->getLocale(),
             'auth' => [
                 'user' => $request->user(),
+                'permissions' => $request->user()?->role->permissions() ?? [],
             ],
         ];
     }

@@ -13,7 +13,8 @@ test('a user signs in, lands on the dashboard and signs out', function () {
         ->waitForText($user->email)
         ->assertPathIs('/dashboard')
         ->assertNoSmoke()
-        ->press('Sign out')
+        ->press('Open account menu')
+        ->click('Sign out')
         ->waitForText('Email address')
         ->assertPathIs('/login');
 });

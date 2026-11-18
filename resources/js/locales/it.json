@@ -15,7 +15,6 @@
     },
     "dashboard": {
         "title": "Dashboard",
-        "sign_out": "Esci",
         "account": "Account"
     },
     "layout": {

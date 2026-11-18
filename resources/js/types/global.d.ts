@@ -1,4 +1,5 @@
 import type { Directive } from 'vue';
+import type { Toast } from '@/composables/useToasts';
 import type { Auth } from '@/types/auth';
 import type { DatetimeSchema, MessageSchema, NumberSchema } from '@/i18n';
 
@@ -27,6 +28,8 @@ declare module '@inertiajs/core' {
         flashDataType: {
             // Set once when an admin creates a user, see UserController::store()
             temporaryPassword?: { name: string; password: string };
+            // Flashed by controllers after an action, shown by AppLayout
+            toast?: Toast;
         };
     }
 }

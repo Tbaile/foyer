@@ -8,15 +8,18 @@ import {
     TransitionChild,
     TransitionRoot,
 } from '@headlessui/vue';
-import { useForm, usePage } from '@inertiajs/vue3';
+import { router, useForm, usePage } from '@inertiajs/vue3';
 import { NeButton } from '@nethesis/vue-components';
+import { tryOnScopeDispose } from '@vueuse/core';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import AppSidebar from '@/components/AppSidebar.vue';
+import AppToasts from '@/components/AppToasts.vue';
 import AppUserMenu from '@/components/AppUserMenu.vue';
 import { useMobileSidebar } from '@/composables/useMobileSidebar';
 import { useTheme } from '@/composables/useTheme';
+import { useToasts } from '@/composables/useToasts';
 import { visibleMenuItems } from '@/lib/menu';
 import { logout } from '@/routes';
 
@@ -35,6 +38,17 @@ const signOutForm = useForm({});
 function signOut() {
     signOutForm.submit(logout());
 }
+
+const toasts = useToasts();
+
+// Server toasts follow an action, which often closes a drawer or a modal: wait for it to slide out.
+tryOnScopeDispose(
+    router.on('flash', (event) => {
+        if (event.detail.flash.toast) {
+            toasts.show(event.detail.flash.toast, 500);
+        }
+    }),
+);
 
 const mobileSidebar = useMobileSidebar();
 
@@ -142,5 +156,7 @@ const theme = useTheme();
                 </div>
             </main>
         </div>
+
+        <AppToasts :toasts="toasts.toasts.value" @close="toasts.dismiss" />
     </div>
 </template>

@@ -54,6 +54,12 @@ class UserController extends Controller
             $request->validated('password'),
         );
 
+        Inertia::flash('toast', [
+            'kind' => 'success',
+            'title' => __('User updated'),
+            'description' => __('User :name has been updated', ['name' => $request->validated('name')]),
+        ]);
+
         return to_route('users.index');
     }
 
@@ -63,6 +69,12 @@ class UserController extends Controller
     public function destroy(DeleteUserRequest $request, User $user, DeleteUserAction $deleteUser): RedirectResponse
     {
         $deleteUser->handle($user);
+
+        Inertia::flash('toast', [
+            'kind' => 'success',
+            'title' => __('User deleted'),
+            'description' => __('User :name has been deleted', ['name' => $user->name]),
+        ]);
 
         return to_route('users.index');
     }

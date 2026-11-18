@@ -82,7 +82,8 @@ it('passes an empty password on as none', function () {
             'password' => '',
         ])
         ->assertRedirect(route('users.index'))
-        ->assertSessionHasNoErrors();
+        ->assertSessionHasNoErrors()
+        ->assertInertiaFlash('toast', ['kind' => 'success', 'title' => 'User updated', 'description' => 'User New name has been updated']);
 });
 
 it('prevents admins from changing their own role', function () {
@@ -106,7 +107,8 @@ it('deletes a user', function () {
 
     $this->actingAs(User::factory()->admin()->create())
         ->delete(route('users.destroy', $user))
-        ->assertRedirect(route('users.index'));
+        ->assertRedirect(route('users.index'))
+        ->assertInertiaFlash('toast', ['kind' => 'success', 'title' => 'User deleted', 'description' => "User {$user->name} has been deleted"]);
 });
 
 it('prevents admins from deleting themselves', function () {

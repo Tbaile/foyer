@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Users\CreateUserAction;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -25,15 +25,11 @@ class UserController extends Controller
     /**
      * Create a user with a temporary password, shown once to the admin and changed at the first sign in.
      */
-    public function store(UserRequest $request): RedirectResponse
+    public function store(UserRequest $request, CreateUserAction $createUser): RedirectResponse
     {
-        // No symbols: the admin passes it on by hand, and symbols are easy to mistype.
-        $temporaryPassword = Str::password(16, symbols: false);
+        $temporaryPassword = $createUser->handle($request->validated());
 
-        $user = new User($request->validated());
-        $user->forceFill(['password' => $temporaryPassword, 'must_change_password' => true])->save();
-
-        Inertia::flash('temporaryPassword', ['name' => $user->name, 'password' => $temporaryPassword]);
+        Inertia::flash('temporaryPassword', ['name' => $request->validated('name'), 'password' => $temporaryPassword]);
 
         return to_route('users.index');
     }

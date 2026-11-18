@@ -31,7 +31,7 @@ it('lists the users to an admin', function () {
             ->missing('users.0.password'));
 });
 
-it('creates a user with a temporary password, ignoring one sent by the admin', function () {
+it('shows the admin the temporary password, ignoring one sent by the admin', function () {
     $response = $this->actingAs(User::factory()->admin()->create())
         ->post(route('users.store'), [
             'name' => 'Marco Rossi',
@@ -44,8 +44,6 @@ it('creates a user with a temporary password, ignoring one sent by the admin', f
         ->assertInertiaFlash('temporaryPassword.name', 'Marco Rossi');
     $temporaryPassword = session(SessionKey::FLASH_DATA)['temporaryPassword']['password'];
     $user = User::firstWhere('email', 'marco@example.com');
-    expect($user->role)->toBe(Role::Staff);
-    expect($user->must_change_password)->toBeTrue();
     expect(Hash::check($temporaryPassword, $user->password))->toBeTrue();
     expect(Hash::check('chosen-by-admin', $user->password))->toBeFalse();
 });

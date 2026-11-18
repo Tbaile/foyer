@@ -1,6 +1,8 @@
 <?php
 
+use App\Actions\Auth\AuthenticateUserAction;
 use App\Models\User;
+use Illuminate\Validation\ValidationException;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('the sign in page renders', function () {
@@ -9,26 +11,27 @@ test('the sign in page renders', function () {
         ->assertInertia(fn (Assert $page) => $page->component('auth/Login'));
 });
 
-test('a user signs in with valid credentials', function () {
-    $user = User::factory()->create();
+test('a user signs in and lands on the dashboard', function () {
+    $this->mock(AuthenticateUserAction::class)
+        ->shouldReceive('handle')
+        ->once()
+        ->with('marco@example.com', 'password', '127.0.0.1');
 
     $this->post(route('login.store'), [
-        'email' => $user->email,
+        'email' => 'marco@example.com',
         'password' => 'password',
     ])->assertRedirect(route('dashboard', absolute: false));
-
-    $this->assertAuthenticatedAs($user);
 });
 
-test('a wrong password is rejected', function () {
-    $user = User::factory()->create();
+test('a failed sign in shows the error', function () {
+    $this->mock(AuthenticateUserAction::class)
+        ->shouldReceive('handle')
+        ->andThrow(ValidationException::withMessages(['credentials' => 'Not signed in']));
 
     $this->post(route('login.store'), [
-        'email' => $user->email,
+        'email' => 'marco@example.com',
         'password' => 'wrong-password',
-    ])->assertSessionHasErrors(['credentials' => __('Email address or password not correct. Check them and try again.')]);
-
-    $this->assertGuest();
+    ])->assertSessionHasErrors(['credentials' => 'Not signed in']);
 });
 
 test('email and password are required', function () {

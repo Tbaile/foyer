@@ -1,6 +1,10 @@
 <?php
 
+use App\Enums\Permission;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\UserController;
+use App\Http\Middleware\EnsurePasswordIsChanged;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard')->name('home');
@@ -11,6 +15,15 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::get('password', [PasswordController::class, 'edit'])->name('password.edit');
+    Route::put('password', [PasswordController::class, 'update'])->name('password.update');
+
+    Route::middleware(EnsurePasswordIsChanged::class)->group(function () {
+        Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+
+        Route::resource('users', UserController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->middleware('can:'.Permission::ManageUsers->value);
+    });
 });

@@ -1,0 +1,58 @@
+<?php
+
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+it('sends users with a temporary password to change it', function (string $routeName) {
+    $this->actingAs(User::factory()->admin()->withTemporaryPassword()->create())
+        ->get(route($routeName))
+        ->assertRedirect(route('password.edit'));
+})->with(['dashboard', 'users.index']);
+
+it('lets users with a temporary password reach the change password page and sign out', function () {
+    $this->actingAs(User::factory()->withTemporaryPassword()->create());
+
+    $this->get(route('password.edit'))->assertOk();
+    $this->post(route('logout'))->assertRedirect(route('login'));
+});
+
+it('replaces the temporary password and lets the user in', function () {
+    $user = User::factory()->withTemporaryPassword()->create();
+
+    $this->actingAs($user)
+        ->put(route('password.update'), [
+            'current_password' => 'password',
+            'password' => 'New-secret-1!',
+            'password_confirmation' => 'New-secret-1!',
+        ])
+        ->assertRedirect(route('dashboard'));
+
+    $user->refresh();
+    expect($user->must_change_password)->toBeFalse();
+    expect(Hash::check('New-secret-1!', $user->password))->toBeTrue();
+    $this->get(route('dashboard'))->assertOk();
+});
+
+it('rejects a wrong current password', function () {
+    $user = User::factory()->withTemporaryPassword()->create();
+
+    $this->actingAs($user)
+        ->put(route('password.update'), [
+            'current_password' => 'wrong-password',
+            'password' => 'New-secret-1!',
+            'password_confirmation' => 'New-secret-1!',
+        ])
+        ->assertSessionHasErrors(['current_password' => 'Current password not correct. Check it and try again.']);
+
+    expect($user->refresh()->must_change_password)->toBeTrue();
+});
+
+it('rejects keeping the temporary password', function () {
+    $this->actingAs(User::factory()->withTemporaryPassword()->create())
+        ->put(route('password.update'), [
+            'current_password' => 'password',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ])
+        ->assertSessionHasErrors(['password' => 'Enter a password different from the current one']);
+});

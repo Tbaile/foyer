@@ -24,6 +24,10 @@ declare module '@inertiajs/core' {
             sidebarOpen: boolean;
             [key: string]: unknown;
         };
+        flashDataType: {
+            // Set once when an admin creates a user, see UserController::store()
+            temporaryPassword?: { name: string; password: string };
+        };
     }
 }
 

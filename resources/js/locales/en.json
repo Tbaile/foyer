@@ -1,4 +1,7 @@
 {
+    "common": {
+        "close": "Close"
+    },
     "login": {
         "title": "Sign in",
         "description": "Sign in to Foyer with your email address and password.",
@@ -14,5 +17,72 @@
         "title": "Dashboard",
         "sign_out": "Sign out",
         "account": "Account"
+    },
+    "layout": {
+        "main_menu": "Main menu",
+        "sign_out": "Sign out",
+        "open_menu": "Menu",
+        "close_menu": "Close",
+        "open_account_menu": "Open account menu",
+        "dark_theme": "Switch to dark theme",
+        "light_theme": "Switch to light theme",
+        "system_theme": "Use system theme"
+    },
+    "users": {
+        "title": "Users",
+        "description": "List of the users who can sign in to Foyer, including their email address and role.",
+        "create": "Create user",
+        "edit": "Edit",
+        "edit_user": "Edit user",
+        "delete": "Delete",
+        "delete_user": "Delete user",
+        "delete_description": "User {name} will be permanently deleted.",
+        "open_menu": "Open menu",
+        "actions": "Actions",
+        "name": "Name",
+        "email": "Email address",
+        "email_placeholder": "e.g. name{'@'}example.com",
+        "role": "Role",
+        "roles": {
+            "admin": "Admin",
+            "staff": "Staff"
+        },
+        "role_descriptions": {
+            "admin": "Manages users and attendees, imports attendees and checks them in.",
+            "staff": "Searches attendees and checks them in."
+        },
+        "own_role_locked": "You cannot change your own role.",
+        "password": "Password",
+        "password_keep_helper": "Leave empty to keep the current password.",
+        "optional": "Optional",
+        "show_password": "Show password",
+        "hide_password": "Hide password",
+        "close": "Close",
+        "cancel": "Cancel",
+        "save": "Save",
+        "user_created": "User created",
+        "temporary_password": "Temporary password",
+        "temporary_password_description": "Share this temporary password with {name}. They will have to change it the first time they sign in.",
+        "copy_password": "Copy password",
+        "password_copied": "Password copied"
+    },
+    "change_password": {
+        "title": "Change password",
+        "description": "You are signed in with a temporary password. Choose a new one to continue.",
+        "current_password": "Current password",
+        "new_password": "New password",
+        "confirm_password": "Confirm new password",
+        "submit": "Change password",
+        "requirements_error": "Choose a password that meets all requirements",
+        "mismatch_error": "Passwords do not match",
+        "requirement_met": "Requirement met",
+        "requirement_unmet": "Requirement not met",
+        "rules": {
+            "min_length": "Minimum {length} characters",
+            "uppercase": "At least one uppercase letter (A-Z)",
+            "lowercase": "At least one lowercase letter (a-z)",
+            "number": "At least one number (0-9)",
+            "special_character": "At least one special character (!{'@'}#$%…)"
+        }
     }
 }

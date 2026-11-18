@@ -1,4 +1,7 @@
 {
+    "common": {
+        "close": "Chiudi"
+    },
     "login": {
         "title": "Accedi",
         "description": "Accedi a Foyer con indirizzo email e password.",
@@ -14,5 +17,72 @@
         "title": "Dashboard",
         "sign_out": "Esci",
         "account": "Account"
+    },
+    "layout": {
+        "main_menu": "Menu principale",
+        "sign_out": "Esci",
+        "open_menu": "Menu",
+        "close_menu": "Chiudi",
+        "open_account_menu": "Apri menu dell'account",
+        "dark_theme": "Passa al tema scuro",
+        "light_theme": "Passa al tema chiaro",
+        "system_theme": "Usa il tema di sistema"
+    },
+    "users": {
+        "title": "Utenti",
+        "description": "Elenco degli utenti che possono accedere a Foyer, con indirizzo email e ruolo.",
+        "create": "Crea utente",
+        "edit": "Modifica",
+        "edit_user": "Modifica utente",
+        "delete": "Elimina",
+        "delete_user": "Elimina utente",
+        "delete_description": "L'utente {name} verrà eliminato definitivamente.",
+        "open_menu": "Apri menu",
+        "actions": "Azioni",
+        "name": "Nome",
+        "email": "Indirizzo email",
+        "email_placeholder": "es. nome{'@'}example.com",
+        "role": "Ruolo",
+        "roles": {
+            "admin": "Admin",
+            "staff": "Staff"
+        },
+        "role_descriptions": {
+            "admin": "Gestisce utenti e partecipanti, importa i partecipanti e ne registra l'ingresso.",
+            "staff": "Cerca i partecipanti e ne registra l'ingresso."
+        },
+        "own_role_locked": "Non puoi modificare il tuo ruolo.",
+        "password": "Password",
+        "password_keep_helper": "Lascia vuoto per mantenere la password attuale.",
+        "optional": "Opzionale",
+        "show_password": "Mostra password",
+        "hide_password": "Nascondi password",
+        "close": "Chiudi",
+        "cancel": "Annulla",
+        "save": "Salva",
+        "user_created": "Utente creato",
+        "temporary_password": "Password temporanea",
+        "temporary_password_description": "Condividi questa password temporanea con {name}. Dovrà cambiarla al primo accesso.",
+        "copy_password": "Copia password",
+        "password_copied": "Password copiata"
+    },
+    "change_password": {
+        "title": "Cambia password",
+        "description": "Hai effettuato l'accesso con una password temporanea. Scegline una nuova per continuare.",
+        "current_password": "Password attuale",
+        "new_password": "Nuova password",
+        "confirm_password": "Conferma nuova password",
+        "submit": "Cambia password",
+        "requirements_error": "Scegli una password che soddisfi tutti i requisiti",
+        "mismatch_error": "Le password non corrispondono",
+        "requirement_met": "Requisito soddisfatto",
+        "requirement_unmet": "Requisito non soddisfatto",
+        "rules": {
+            "min_length": "Minimo {length} caratteri",
+            "uppercase": "Almeno una lettera maiuscola (A-Z)",
+            "lowercase": "Almeno una lettera minuscola (a-z)",
+            "number": "Almeno un numero (0-9)",
+            "special_character": "Almeno un carattere speciale (!{'@'}#$%…)"
+        }
     }
 }

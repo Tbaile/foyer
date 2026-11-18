@@ -41,6 +41,13 @@ class UserFactory extends Factory
         ]);
     }
 
+    public function withTemporaryPassword(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'must_change_password' => true,
+        ]);
+    }
+
     /**
      * Indicate that the model's email address should be unverified.
      */

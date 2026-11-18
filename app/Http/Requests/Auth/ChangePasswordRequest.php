@@ -26,6 +26,7 @@ class ChangePasswordRequest extends FormRequest
         return [
             'current_password' => ['required', 'string', 'current_password'],
             'password' => ['required', 'string', 'confirmed', 'different:current_password', Password::defaults()],
+            'revoke_other_sessions' => ['boolean'],
         ];
     }
 

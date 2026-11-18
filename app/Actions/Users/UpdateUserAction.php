@@ -8,16 +8,10 @@ use App\Models\User;
 class UpdateUserAction
 {
     /**
-     * Update a user; a null password keeps the current one.
+     * Update a user's details; users change their password themselves.
      */
-    public function handle(User $user, string $name, string $email, Role $role, ?string $password): void
+    public function handle(User $user, string $name, string $email, Role $role): void
     {
-        $user->fill(['name' => $name, 'email' => $email, 'role' => $role]);
-
-        if ($password !== null) {
-            $user->password = $password;
-        }
-
-        $user->save();
+        $user->update(['name' => $name, 'email' => $email, 'role' => $role]);
     }
 }

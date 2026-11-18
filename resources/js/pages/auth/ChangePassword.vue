@@ -2,21 +2,12 @@
 import { faArrowRightFromBracket } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { Head, useForm } from '@inertiajs/vue3';
-import {
-    NeButton,
-    NeHeading,
-    NePasswordRequirements,
-    NeTextInput,
-    usePasswordRequirements,
-} from '@nethesis/vue-components';
-import { computed, ref } from 'vue';
+import { NeButton, NeHeading } from '@nethesis/vue-components';
 import { useI18n } from 'vue-i18n';
 
+import ChangePasswordForm from '@/components/ChangePasswordForm.vue';
 import { logout } from '@/routes';
 import { update } from '@/routes/password';
-
-// shortcut: mirrors the production Password::defaults() in AppServiceProvider, share it as a prop if they start to differ
-const minimumPasswordLength = 12;
 
 const { t } = useI18n();
 
@@ -24,50 +15,8 @@ const form = useForm({
     current_password: '',
     password: '',
     password_confirmation: '',
+    revoke_other_sessions: false,
 });
-
-const { requirements, isValid } = usePasswordRequirements(() => form.password, {
-    minLength: minimumPasswordLength,
-    labels: () => ({
-        minLength: t('change_password.rules.min_length', {
-            length: minimumPasswordLength,
-        }),
-        uppercase: t('change_password.rules.uppercase'),
-        lowercase: t('change_password.rules.lowercase'),
-        number: t('change_password.rules.number'),
-        specialCharacter: t('change_password.rules.special_character'),
-    }),
-});
-
-const isSubmitted = ref(false);
-
-const passwordError = computed(() => {
-    if (isSubmitted.value && !isValid.value) {
-        return t('change_password.requirements_error');
-    }
-
-    return form.errors.password;
-});
-
-const confirmationError = computed(() =>
-    isSubmitted.value &&
-    isValid.value &&
-    form.password !== form.password_confirmation
-        ? t('change_password.mismatch_error')
-        : '',
-);
-
-function changePassword() {
-    isSubmitted.value = true;
-
-    if (!isValid.value || form.password !== form.password_confirmation) {
-        return;
-    }
-
-    form.submit(update(), {
-        onFinish: () => form.reset(),
-    });
-}
 
 const signOutForm = useForm({});
 </script>
@@ -84,57 +33,26 @@ const signOutForm = useForm({});
             <p class="mt-2 text-sm text-tertiary-neutral">
                 {{ t('change_password.description') }}
             </p>
-            <form
-                class="mt-6 flex flex-col gap-6"
-                @submit.prevent="changePassword"
+            <ChangePasswordForm
+                id="change-password-form"
+                v-model:fields="form"
+                class="mt-6"
+                :errors="form.errors"
+                @submit="
+                    form.submit(update(), { onFinish: () => form.reset() })
+                "
+            />
+            <NeButton
+                type="submit"
+                form="change-password-form"
+                kind="primary"
+                size="lg"
+                class="mt-6 w-full"
+                :loading="form.processing"
+                :disabled="form.processing"
             >
-                <NeTextInput
-                    v-model="form.current_password"
-                    :label="t('change_password.current_password')"
-                    :invalid-message="form.errors.current_password"
-                    :show-password-label="t('login.show_password')"
-                    :hide-password-label="t('login.hide_password')"
-                    is-password
-                    autocomplete="current-password"
-                    autofocus
-                />
-                <div class="space-y-3">
-                    <NeTextInput
-                        v-model="form.password"
-                        :label="t('change_password.new_password')"
-                        :invalid-message="passwordError"
-                        :show-password-label="t('login.show_password')"
-                        :hide-password-label="t('login.hide_password')"
-                        is-password
-                        autocomplete="new-password"
-                    />
-                    <NePasswordRequirements
-                        :requirements="requirements"
-                        :show-errors="isSubmitted"
-                        :met-label="t('change_password.requirement_met')"
-                        :unmet-label="t('change_password.requirement_unmet')"
-                    />
-                </div>
-                <NeTextInput
-                    v-model="form.password_confirmation"
-                    :label="t('change_password.confirm_password')"
-                    :invalid-message="confirmationError"
-                    :show-password-label="t('login.show_password')"
-                    :hide-password-label="t('login.hide_password')"
-                    is-password
-                    autocomplete="new-password"
-                />
-                <NeButton
-                    type="submit"
-                    kind="primary"
-                    size="lg"
-                    class="w-full"
-                    :loading="form.processing"
-                    :disabled="form.processing"
-                >
-                    {{ t('change_password.submit') }}
-                </NeButton>
-            </form>
+                {{ t('change_password.submit') }}
+            </NeButton>
             <NeButton
                 kind="tertiary"
                 class="mt-4 w-full"

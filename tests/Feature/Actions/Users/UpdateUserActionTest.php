@@ -3,24 +3,16 @@
 use App\Actions\Users\UpdateUserAction;
 use App\Enums\Role;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
-it('updates the user and changes the password when one is given', function () {
-    $user = User::factory()->create();
-
-    app(UpdateUserAction::class)->handle($user, 'New name', $user->email, Role::Admin, 'New-secret-1!');
-
-    $user->refresh();
-    expect($user->name)->toBe('New name');
-    expect($user->role)->toBe(Role::Admin);
-    expect(Hash::check('New-secret-1!', $user->password))->toBeTrue();
-});
-
-it('keeps the password when none is given', function () {
+it('updates the user and keeps the password', function () {
     $user = User::factory()->create();
     $passwordHash = $user->password;
 
-    app(UpdateUserAction::class)->handle($user, 'New name', $user->email, Role::Staff, null);
+    app(UpdateUserAction::class)->handle($user, 'New name', 'new@example.com', Role::Admin);
 
-    expect($user->refresh()->password)->toBe($passwordHash);
+    $user->refresh();
+    expect($user->name)->toBe('New name');
+    expect($user->email)->toBe('new@example.com');
+    expect($user->role)->toBe(Role::Admin);
+    expect($user->password)->toBe($passwordHash);
 });

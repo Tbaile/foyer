@@ -55,7 +55,6 @@ const form = useForm({
     name: '',
     email: '',
     role: 'staff' as Role,
-    password: '',
 });
 
 const isEditingSelf = computed(
@@ -68,7 +67,6 @@ function openDrawer(user: ListedUser | null) {
         name: user?.name ?? '',
         email: user?.email ?? '',
         role: user?.role ?? 'staff',
-        password: '',
     });
     form.reset();
     form.clearErrors();
@@ -238,20 +236,6 @@ function rowActions(user: ListedUser): NeDropdownItem[] {
                         :invalid-message="form.errors.role"
                         :disabled="form.processing || isEditingSelf"
                         name="role"
-                    />
-                    <NeTextInput
-                        v-if="editedUser"
-                        v-model="form.password"
-                        :label="t('users.password')"
-                        :helper-text="t('users.password_keep_helper')"
-                        :invalid-message="form.errors.password"
-                        :disabled="form.processing"
-                        optional
-                        :optional-label="t('users.optional')"
-                        :show-password-label="t('users.show_password')"
-                        :hide-password-label="t('users.hide_password')"
-                        is-password
-                        autocomplete="new-password"
                     />
                 </div>
             </form>

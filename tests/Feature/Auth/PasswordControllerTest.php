@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\Auth\ChangePasswordAction;
+use App\Actions\Auth\RevokeOtherSessionsAction;
 use App\Models\User;
 
 it('sends users with a temporary password to change it', function (string $routeName) {
@@ -22,6 +23,7 @@ it('changes the password and sends the user to the dashboard', function () {
         ->shouldReceive('handle')
         ->once()
         ->with(Mockery::on(fn (User $changed): bool => $changed->is($user)), 'New-secret-1!');
+    $this->mock(RevokeOtherSessionsAction::class)->shouldNotReceive('handle');
 
     $this->actingAs($user)
         ->put(route('password.update'), [
@@ -29,7 +31,32 @@ it('changes the password and sends the user to the dashboard', function () {
             'password' => 'New-secret-1!',
             'password_confirmation' => 'New-secret-1!',
         ])
-        ->assertRedirect(route('dashboard'));
+        ->assertRedirect(route('dashboard'))
+        ->assertInertiaFlash('toast', ['kind' => 'success', 'title' => 'Password changed']);
+});
+
+it('changes a regular password, revokes the other sessions on request and goes back', function () {
+    $user = User::factory()->create();
+    $this->mock(ChangePasswordAction::class)->shouldReceive('handle')->once();
+    $this->mock(RevokeOtherSessionsAction::class)
+        ->shouldReceive('handle')
+        ->once()
+        ->with(Mockery::on(fn (User $revoked): bool => $revoked->is($user)), Mockery::type('string'));
+
+    $this->actingAs($user)
+        ->from(route('users.index'))
+        ->put(route('password.update'), [
+            'current_password' => 'password',
+            'password' => 'New-secret-1!',
+            'password_confirmation' => 'New-secret-1!',
+            'revoke_other_sessions' => true,
+        ])
+        ->assertRedirect(route('users.index'))
+        ->assertInertiaFlash('toast', [
+            'kind' => 'success',
+            'title' => 'Password changed',
+            'description' => 'Other browsers and devices have been signed out.',
+        ]);
 });
 
 it('rejects a wrong current password', function () {

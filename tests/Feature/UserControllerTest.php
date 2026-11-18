@@ -61,7 +61,7 @@ it('rejects an email address already in use', function () {
         ->assertSessionHasErrors(['email' => 'Email address already in use. Enter another one.']);
 });
 
-it('passes an empty password on as none', function () {
+it('updates a user', function () {
     $user = User::factory()->create();
     $this->mock(UpdateUserAction::class)
         ->shouldReceive('handle')
@@ -71,7 +71,6 @@ it('passes an empty password on as none', function () {
             'New name',
             $user->email,
             Role::Admin,
-            null,
         );
 
     $this->actingAs(User::factory()->admin()->create())
@@ -79,7 +78,6 @@ it('passes an empty password on as none', function () {
             'name' => 'New name',
             'email' => $user->email,
             'role' => 'admin',
-            'password' => '',
         ])
         ->assertRedirect(route('users.index'))
         ->assertSessionHasNoErrors()

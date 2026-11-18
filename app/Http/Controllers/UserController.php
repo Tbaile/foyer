@@ -42,7 +42,7 @@ class UserController extends Controller
     }
 
     /**
-     * Update a user; an empty password keeps the current one.
+     * Update a user's details.
      */
     public function update(UserRequest $request, User $user, UpdateUserAction $updateUser): RedirectResponse
     {
@@ -51,7 +51,6 @@ class UserController extends Controller
             $request->validated('name'),
             $request->validated('email'),
             Role::from($request->validated('role')),
-            $request->validated('password'),
         );
 
         Inertia::flash('toast', [

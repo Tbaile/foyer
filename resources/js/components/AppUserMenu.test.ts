@@ -55,4 +55,16 @@ describe('AppUserMenu', () => {
 
         expect(screen.emitted('resetTheme')).toHaveLength(1);
     });
+
+    it('emits changePassword', async () => {
+        const { screen, openMenu } = await renderMenu({
+            isDark: false,
+            isSystemTheme: true,
+        });
+
+        await openMenu();
+        await page.getByRole('menuitem', { name: 'Change password' }).click();
+
+        expect(screen.emitted('changePassword')).toHaveLength(1);
+    });
 });

@@ -2,6 +2,7 @@
 import {
     faArrowRightFromBracket,
     faArrowRotateLeft,
+    faKey,
     faMoon,
     faSun,
 } from '@fortawesome/free-solid-svg-icons';
@@ -23,12 +24,19 @@ const props = defineProps<{
 const emit = defineEmits<{
     toggleTheme: [];
     resetTheme: [];
+    changePassword: [];
     signOut: [];
 }>();
 
 const { t } = useI18n();
 
 const items = computed<NeDropdownItem[]>(() => [
+    {
+        id: 'change-password',
+        label: t('change_password.title'),
+        icon: dropdownIcon(faKey),
+        action: () => emit('changePassword'),
+    },
     {
         id: 'toggle-theme',
         label: props.isDark ? t('layout.light_theme') : t('layout.dark_theme'),

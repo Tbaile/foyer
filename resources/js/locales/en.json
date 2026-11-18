@@ -1,5 +1,6 @@
 {
     "common": {
+        "cancel": "Cancel",
         "close": "Close"
     },
     "login": {
@@ -51,11 +52,6 @@
             "staff": "Searches attendees and checks them in."
         },
         "own_role_locked": "You cannot change your own role.",
-        "password": "Password",
-        "password_keep_helper": "Leave empty to keep the current password.",
-        "optional": "Optional",
-        "show_password": "Show password",
-        "hide_password": "Hide password",
         "close": "Close",
         "cancel": "Cancel",
         "save": "Save",
@@ -76,6 +72,8 @@
         "mismatch_error": "Passwords do not match",
         "requirement_met": "Requirement met",
         "requirement_unmet": "Requirement not met",
+        "revoke_other_sessions": "Sign out of other sessions",
+        "revoke_other_sessions_description": "Other browsers and devices will need to sign in again.",
         "rules": {
             "min_length": "Minimum {length} characters",
             "uppercase": "At least one uppercase letter (A-Z)",

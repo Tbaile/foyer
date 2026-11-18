@@ -11,17 +11,20 @@ import {
 import { router, useForm, usePage } from '@inertiajs/vue3';
 import { NeButton } from '@nethesis/vue-components';
 import { tryOnScopeDispose } from '@vueuse/core';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import AppDrawer from '@/components/AppDrawer.vue';
 import AppSidebar from '@/components/AppSidebar.vue';
 import AppToasts from '@/components/AppToasts.vue';
 import AppUserMenu from '@/components/AppUserMenu.vue';
+import ChangePasswordForm from '@/components/ChangePasswordForm.vue';
 import { useMobileSidebar } from '@/composables/useMobileSidebar';
 import { useTheme } from '@/composables/useTheme';
 import { useToasts } from '@/composables/useToasts';
 import { visibleMenuItems } from '@/lib/menu';
 import { logout } from '@/routes';
+import { update as updatePassword } from '@/routes/password';
 
 const { t } = useI18n();
 
@@ -37,6 +40,28 @@ const signOutForm = useForm({});
 
 function signOut() {
     signOutForm.submit(logout());
+}
+
+const isPasswordDrawerShown = ref(false);
+
+const passwordForm = useForm({
+    current_password: '',
+    password: '',
+    password_confirmation: '',
+    revoke_other_sessions: false,
+});
+
+function openPasswordDrawer() {
+    passwordForm.reset();
+    passwordForm.clearErrors();
+    isPasswordDrawerShown.value = true;
+}
+
+function changePassword() {
+    passwordForm.submit(updatePassword(), {
+        preserveScroll: true,
+        onSuccess: () => (isPasswordDrawerShown.value = false),
+    });
 }
 
 const toasts = useToasts();
@@ -145,6 +170,7 @@ const theme = useTheme();
                         :is-system-theme="theme.isSystemTheme.value"
                         @toggle-theme="theme.toggle"
                         @reset-theme="theme.reset"
+                        @change-password="openPasswordDrawer"
                         @sign-out="signOut"
                     />
                 </div>
@@ -156,6 +182,40 @@ const theme = useTheme();
                 </div>
             </main>
         </div>
+
+        <AppDrawer
+            :is-shown="isPasswordDrawerShown"
+            :title="t('change_password.title')"
+            @close="isPasswordDrawerShown = false"
+        >
+            <ChangePasswordForm
+                id="change-password-form"
+                v-model:fields="passwordForm"
+                :errors="passwordForm.errors"
+                :disabled="passwordForm.processing"
+                @submit="changePassword"
+            />
+            <template #footer>
+                <NeButton
+                    kind="tertiary"
+                    size="lg"
+                    :disabled="passwordForm.processing"
+                    @click="isPasswordDrawerShown = false"
+                >
+                    {{ t('common.cancel') }}
+                </NeButton>
+                <NeButton
+                    type="submit"
+                    form="change-password-form"
+                    kind="primary"
+                    size="lg"
+                    :disabled="passwordForm.processing"
+                    :loading="passwordForm.processing"
+                >
+                    {{ t('change_password.submit') }}
+                </NeButton>
+            </template>
+        </AppDrawer>
 
         <AppToasts :toasts="toasts.toasts.value" @close="toasts.dismiss" />
     </div>

@@ -1,5 +1,6 @@
 {
     "common": {
+        "cancel": "Annulla",
         "close": "Chiudi"
     },
     "login": {
@@ -51,11 +52,6 @@
             "staff": "Cerca i partecipanti e ne registra l'ingresso."
         },
         "own_role_locked": "Non puoi modificare il tuo ruolo.",
-        "password": "Password",
-        "password_keep_helper": "Lascia vuoto per mantenere la password attuale.",
-        "optional": "Opzionale",
-        "show_password": "Mostra password",
-        "hide_password": "Nascondi password",
         "close": "Chiudi",
         "cancel": "Annulla",
         "save": "Salva",
@@ -76,6 +72,8 @@
         "mismatch_error": "Le password non corrispondono",
         "requirement_met": "Requisito soddisfatto",
         "requirement_unmet": "Requisito non soddisfatto",
+        "revoke_other_sessions": "Esci dalle altre sessioni",
+        "revoke_other_sessions_description": "Gli altri browser e dispositivi dovranno accedere di nuovo.",
         "rules": {
             "min_length": "Minimo {length} caratteri",
             "uppercase": "Almeno una lettera maiuscola (A-Z)",

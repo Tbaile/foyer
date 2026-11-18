@@ -7,7 +7,6 @@ use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 
 /**
  * Validates both creating a user and editing one (when the route has a user).
@@ -42,8 +41,6 @@ class UserRequest extends FormRequest
                 // Admins can't demote themselves, or the app could end up without an admin.
                 $isEditingSelf ? Rule::in([$user->role->value]) : null,
             ]),
-            // A new user gets a temporary password from the server instead.
-            ...($user ? ['password' => ['nullable', 'string', Password::defaults()]] : []),
         ];
     }
 

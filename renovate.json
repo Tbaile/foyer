@@ -3,10 +3,23 @@
     "extends": ["config:best-practices", ":automergeMinor"],
     "ignorePresets": [":pinDevDependencies"],
     "rangeStrategy": "replace",
+    "prCreation": "not-pending",
+    "automergeType": "branch",
+    "lockFileMaintenance": {
+        "enabled": true,
+        "automerge": true
+    },
+    "osvVulnerabilityAlerts": true,
     "packageRules": [
         {
-            "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
+            "description": "vite-plus pins vitest to an exact version, so @vitest/browser-playwright must move with it",
+            "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core", "@vitest/browser-playwright"],
             "groupName": "vite-plus"
+        },
+        {
+            "description": "Pest's parallel runner breaks on paratest 7.28 (array test filenames), so paratest moves with Pest",
+            "matchPackageNames": ["pestphp/**", "brianium/paratest"],
+            "groupName": "pest"
         },
         {
             "description": "npm follows the version bundled with the Node in .nvmrc",

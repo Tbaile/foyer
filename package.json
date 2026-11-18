@@ -45,7 +45,7 @@
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-prettier": "^5.5.7",
         "eslint-plugin-simple-import-sort": "^14.0.0",
-        "eslint-plugin-vue": "~10.12.1",
+        "eslint-plugin-vue": "^10.12.1",
         "jiti": "^2.7.0",
         "playwright": "^1.65.0",
         "prettier": "^3.10.1",
@@ -55,10 +55,7 @@
         "vue-tsc": "^3.3.13"
     },
     "optionalDependencies": {
-        "@laravel/multiplex": "^0.4.1",
-        "@rollup/rollup-linux-x64-gnu": "4.9.5",
-        "@tailwindcss/oxide-linux-x64-gnu": "^4.0.1",
-        "lightningcss-linux-x64-gnu": "^1.29.1"
+        "@laravel/multiplex": "^0.4.1"
     },
     "overrides": {
         "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0"

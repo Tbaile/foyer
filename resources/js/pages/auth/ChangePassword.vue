@@ -11,6 +11,7 @@ import {
 } from '@nethesis/vue-components';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+
 import { logout } from '@/routes';
 import { update } from '@/routes/password';
 

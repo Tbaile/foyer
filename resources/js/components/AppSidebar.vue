@@ -2,6 +2,7 @@
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { Link } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
+
 import type { MenuItem } from '@/lib/menu';
 
 const props = defineProps<{

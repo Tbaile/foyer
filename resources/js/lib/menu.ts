@@ -1,5 +1,6 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faHouse, faUserGroup } from '@fortawesome/free-solid-svg-icons';
+
 import { dashboard } from '@/routes';
 import { index as usersIndex } from '@/routes/users';
 import type { Permission } from '@/types';

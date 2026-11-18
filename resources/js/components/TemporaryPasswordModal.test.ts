@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { page } from 'vite-plus/test/browser/context';
 import { render } from 'vitest-browser-vue';
+
 import TemporaryPasswordModal from '@/components/TemporaryPasswordModal.vue';
 import { createAppI18n } from '@/i18n';
 

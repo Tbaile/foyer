@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { page } from 'vite-plus/test/browser/context';
 import { effectScope, nextTick } from 'vue';
+
 import { useMobileSidebar } from '@/composables/useMobileSidebar';
 
 function withSidebar() {

@@ -6,6 +6,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
+import type { NeDropdownItem } from '@nethesis/vue-components';
 import {
     NeBadgeV2,
     NeButton,
@@ -21,9 +22,9 @@ import {
     NeTableRow,
     NeTextInput,
 } from '@nethesis/vue-components';
-import type { NeDropdownItem } from '@nethesis/vue-components';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+
 import AppDrawer from '@/components/AppDrawer.vue';
 import TemporaryPasswordModal from '@/components/TemporaryPasswordModal.vue';
 import { dropdownIcon } from '@/lib/dropdown';

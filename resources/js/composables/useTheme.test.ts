@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vite-plus/test';
 import { effectScope, nextTick } from 'vue';
+
 import { themeStorageKey, useTheme } from '@/composables/useTheme';
 
 function withTheme() {

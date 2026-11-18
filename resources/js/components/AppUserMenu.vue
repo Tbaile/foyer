@@ -5,10 +5,11 @@ import {
     faMoon,
     faSun,
 } from '@fortawesome/free-solid-svg-icons';
-import { NeAvatar, NeDropdown } from '@nethesis/vue-components';
 import type { NeDropdownItem } from '@nethesis/vue-components';
+import { NeAvatar, NeDropdown } from '@nethesis/vue-components';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+
 import { dropdownIcon } from '@/lib/dropdown';
 import { initials } from '@/lib/user';
 

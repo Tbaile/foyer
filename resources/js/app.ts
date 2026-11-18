@@ -6,6 +6,7 @@ import {
     faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { createInertiaApp } from '@inertiajs/vue3';
+
 import { createAppI18n } from '@/i18n';
 import AppLayout from '@/layouts/AppLayout.vue';
 

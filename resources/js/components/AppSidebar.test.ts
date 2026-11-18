@@ -1,6 +1,7 @@
 import { faHouse, faUserGroup } from '@fortawesome/free-solid-svg-icons';
 import { describe, expect, it } from 'vite-plus/test';
 import { render } from 'vitest-browser-vue';
+
 import AppSidebar from '@/components/AppSidebar.vue';
 import { createAppI18n } from '@/i18n';
 import type { MenuItem } from '@/lib/menu';

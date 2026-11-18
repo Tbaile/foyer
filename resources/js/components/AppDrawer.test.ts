@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { page, userEvent } from 'vite-plus/test/browser/context';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
+
 import AppDrawer from '@/components/AppDrawer.vue';
 import { createAppI18n } from '@/i18n';
 

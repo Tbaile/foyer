@@ -1,9 +1,10 @@
-import { globalIgnores } from 'eslint/config';
 import {
     defineConfigWithVueTs,
     vueTsConfigs,
 } from '@vue/eslint-config-typescript';
+import { globalIgnores } from 'eslint/config';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
+import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import pluginVue from 'eslint-plugin-vue';
 
 // As create-vue's eslint.config.ts, with flat/recommended-error in place of flat/essential.
@@ -26,9 +27,10 @@ export default defineConfigWithVueTs(
 
     {
         name: 'app/import-sorting',
+        plugins: { 'simple-import-sort': simpleImportSort },
         rules: {
-            // Reported only: its fix can't reorder import lines, so they're sorted by hand.
-            'sort-imports': 'warn',
+            'simple-import-sort/imports': 'error',
+            'simple-import-sort/exports': 'error',
         },
     },
 

@@ -7,6 +7,7 @@ import {
     NeTextInput,
 } from '@nethesis/vue-components';
 import { useI18n } from 'vue-i18n';
+
 import { store } from '@/routes/login';
 
 const { t } = useI18n();

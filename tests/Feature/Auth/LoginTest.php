@@ -1,8 +1,8 @@
 <?php
 
 use App\Actions\Auth\AuthenticateUserAction;
+use App\Exceptions\SignInFailedException;
 use App\Models\User;
-use Illuminate\Validation\ValidationException;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('the sign in page renders', function () {
@@ -26,7 +26,7 @@ test('a user signs in and lands on the dashboard', function () {
 test('a failed sign in shows the error', function () {
     $this->mock(AuthenticateUserAction::class)
         ->shouldReceive('handle')
-        ->andThrow(ValidationException::withMessages(['credentials' => 'Not signed in']));
+        ->andThrow(new SignInFailedException('Not signed in'));
 
     $this->post(route('login.store'), [
         'email' => 'marco@example.com',

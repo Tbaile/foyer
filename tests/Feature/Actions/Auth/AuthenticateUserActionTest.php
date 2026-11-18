@@ -1,15 +1,15 @@
 <?php
 
 use App\Actions\Auth\AuthenticateUserAction;
+use App\Exceptions\SignInFailedException;
 use App\Models\User;
-use Illuminate\Validation\ValidationException;
 
 function failSignIn(string $email, string $ip, int $times): void
 {
     foreach (range(1, $times) as $attempt) {
         try {
             app(AuthenticateUserAction::class)->handle($email, 'wrong-password', $ip);
-        } catch (ValidationException) {
+        } catch (SignInFailedException) {
         }
     }
 }
@@ -26,7 +26,7 @@ it('rejects a wrong password', function () {
     $user = User::factory()->create();
 
     expect(fn () => app(AuthenticateUserAction::class)->handle($user->email, 'wrong-password', '127.0.0.1'))
-        ->toThrow(ValidationException::class, __('Email address or password not correct. Check them and try again.'));
+        ->toThrow(SignInFailedException::class, __('Email address or password not correct. Check them and try again.'));
 
     $this->assertGuest();
 });
@@ -37,7 +37,7 @@ it('locks out the email and IP pair after five failed attempts', function () {
     failSignIn($user->email, '127.0.0.1', 5);
 
     expect(fn () => app(AuthenticateUserAction::class)->handle($user->email, 'password', '127.0.0.1'))
-        ->toThrow(ValidationException::class, __('Too many attempts. Try again in :seconds seconds.', ['seconds' => 60]));
+        ->toThrow(SignInFailedException::class, __('Too many attempts. Try again in :seconds seconds.', ['seconds' => 60]));
 
     $this->assertGuest();
 });

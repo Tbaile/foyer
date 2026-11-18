@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Actions\Auth\AuthenticateUserAction;
+use App\Exceptions\SignInFailedException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -26,7 +28,11 @@ class LoginController extends Controller
      */
     public function store(LoginRequest $request, AuthenticateUserAction $authenticateUser): RedirectResponse
     {
-        $authenticateUser->handle($request->validated('email'), $request->validated('password'), $request->ip());
+        try {
+            $authenticateUser->handle($request->validated('email'), $request->validated('password'), $request->ip());
+        } catch (SignInFailedException $exception) {
+            throw ValidationException::withMessages(['credentials' => $exception->getMessage()]);
+        }
 
         $request->session()->regenerate();
 

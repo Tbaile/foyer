@@ -53,10 +53,10 @@ function focusFirstField() {
                     enter="transition duration-300 ease-in-out motion-reduce:transition-none"
                     enter-from="translate-x-full"
                     enter-to="translate-x-0"
-                    @after-enter="focusFirstField"
                     leave="transition duration-300 ease-in-out motion-reduce:transition-none"
                     leave-from="translate-x-0"
                     leave-to="translate-x-full"
+                    @after-enter="focusFirstField"
                 >
                     <DialogPanel
                         class="flex h-full w-screen max-w-lg flex-col bg-elevation-0 shadow-xl"

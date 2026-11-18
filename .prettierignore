@@ -1,0 +1,14 @@
+# Files listed in .gitignore are skipped too.
+vendor/
+public/
+bootstrap/ssr/
+storage/
+.github/
+composer.json
+composer.lock
+compose.yaml
+package-lock.json
+resources/views/
+resources/js/actions/
+resources/js/routes/
+resources/js/wayfinder/

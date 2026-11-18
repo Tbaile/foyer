@@ -5,13 +5,13 @@ use App\Exceptions\SignInFailedException;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-test('the sign in page renders', function () {
+it('renders the sign in page', function () {
     $this->get(route('login'))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page->component('auth/Login'));
 });
 
-test('a user signs in and lands on the dashboard', function () {
+it('signs the user in and sends them to the dashboard', function () {
     $this->mock(AuthenticateUserAction::class)
         ->shouldReceive('handle')
         ->once()
@@ -23,7 +23,7 @@ test('a user signs in and lands on the dashboard', function () {
     ])->assertRedirect(route('dashboard', absolute: false));
 });
 
-test('a failed sign in shows the error', function () {
+it('shows the error of a failed sign in', function () {
     $this->mock(AuthenticateUserAction::class)
         ->shouldReceive('handle')
         ->andThrow(new SignInFailedException('Not signed in'));
@@ -34,7 +34,7 @@ test('a failed sign in shows the error', function () {
     ])->assertSessionHasErrors(['credentials' => 'Not signed in']);
 });
 
-test('email and password are required', function () {
+it('requires the email and password', function () {
     $this->post(route('login.store'))
         ->assertSessionHasErrors([
             'email' => __('Enter your email address'),
@@ -42,13 +42,13 @@ test('email and password are required', function () {
         ]);
 });
 
-test('a signed in user is redirected away from the sign in page', function () {
+it('redirects a signed in user away from the sign in page', function () {
     $this->actingAs(User::factory()->create())
         ->get(route('login'))
         ->assertRedirect(route('dashboard'));
 });
 
-test('a user signs out', function () {
+it('signs the user out', function () {
     $this->actingAs(User::factory()->create())
         ->post(route('logout'))
         ->assertRedirect(route('login'));

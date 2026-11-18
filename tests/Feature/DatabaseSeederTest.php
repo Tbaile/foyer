@@ -4,7 +4,7 @@ use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
-test('the seeder creates the admin user from the config', function () {
+it('creates the admin user from the config only once', function () {
     config([
         'auth.admin.email' => 'admin@example.com',
         'auth.admin.password' => 'secret-password',

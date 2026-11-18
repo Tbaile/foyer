@@ -3,7 +3,7 @@
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-test('a signed in user sees the dashboard', function () {
+it('shows the dashboard to a signed in user', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user)
@@ -14,6 +14,6 @@ test('a signed in user sees the dashboard', function () {
             ->where('auth.user.email', $user->email));
 });
 
-test('a guest is redirected to the sign in page', function () {
+it('redirects a guest to the sign in page', function () {
     $this->get(route('dashboard'))->assertRedirect(route('login'));
 });

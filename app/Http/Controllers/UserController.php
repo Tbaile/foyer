@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Users\CreateUserAction;
 use App\Actions\Users\DeleteUserAction;
 use App\Actions\Users\UpdateUserAction;
+use App\Enums\Role;
 use App\Http\Requests\DeleteUserRequest;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
@@ -29,7 +30,11 @@ class UserController extends Controller
      */
     public function store(UserRequest $request, CreateUserAction $createUser): RedirectResponse
     {
-        $temporaryPassword = $createUser->handle($request->validated());
+        $temporaryPassword = $createUser->handle(
+            $request->validated('name'),
+            $request->validated('email'),
+            Role::from($request->validated('role')),
+        );
 
         Inertia::flash('temporaryPassword', ['name' => $request->validated('name'), 'password' => $temporaryPassword]);
 
@@ -41,7 +46,13 @@ class UserController extends Controller
      */
     public function update(UserRequest $request, User $user, UpdateUserAction $updateUser): RedirectResponse
     {
-        $updateUser->handle($user, $request->validated());
+        $updateUser->handle(
+            $user,
+            $request->validated('name'),
+            $request->validated('email'),
+            Role::from($request->validated('role')),
+            $request->validated('password'),
+        );
 
         return to_route('users.index');
     }

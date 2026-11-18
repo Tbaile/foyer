@@ -3,6 +3,7 @@
 use App\Actions\Users\CreateUserAction;
 use App\Actions\Users\DeleteUserAction;
 use App\Actions\Users\UpdateUserAction;
+use App\Enums\Role;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -31,11 +32,11 @@ it('lists the users to an admin', function () {
             ->missing('users.0.password'));
 });
 
-it('shows the admin the temporary password, ignoring one sent by the admin', function () {
+it('creates the user and shows the admin the temporary password', function () {
     $this->mock(CreateUserAction::class)
         ->shouldReceive('handle')
         ->once()
-        ->with(['name' => 'Marco Rossi', 'email' => 'marco@example.com', 'role' => 'staff'])
+        ->with('Marco Rossi', 'marco@example.com', Role::Staff)
         ->andReturn('temporary-password');
 
     $this->actingAs(User::factory()->admin()->create())
@@ -43,7 +44,6 @@ it('shows the admin the temporary password, ignoring one sent by the admin', fun
             'name' => 'Marco Rossi',
             'email' => 'marco@example.com',
             'role' => 'staff',
-            'password' => 'chosen-by-admin',
         ])
         ->assertRedirect(route('users.index'))
         ->assertInertiaFlash('temporaryPassword', ['name' => 'Marco Rossi', 'password' => 'temporary-password']);
@@ -68,7 +68,10 @@ it('passes an empty password on as none', function () {
         ->once()
         ->with(
             Mockery::on(fn (User $updated): bool => $updated->is($user)),
-            ['name' => 'New name', 'email' => $user->email, 'role' => 'admin', 'password' => null],
+            'New name',
+            $user->email,
+            Role::Admin,
+            null,
         );
 
     $this->actingAs(User::factory()->admin()->create())

@@ -8,12 +8,7 @@ use Illuminate\Support\Facades\Hash;
 it('updates the user and changes the password when one is given', function () {
     $user = User::factory()->create();
 
-    app(UpdateUserAction::class)->handle($user, [
-        'name' => 'New name',
-        'email' => $user->email,
-        'role' => 'admin',
-        'password' => 'New-secret-1!',
-    ]);
+    app(UpdateUserAction::class)->handle($user, 'New name', $user->email, Role::Admin, 'New-secret-1!');
 
     $user->refresh();
     expect($user->name)->toBe('New name');
@@ -25,12 +20,7 @@ it('keeps the password when none is given', function () {
     $user = User::factory()->create();
     $passwordHash = $user->password;
 
-    app(UpdateUserAction::class)->handle($user, [
-        'name' => 'New name',
-        'email' => $user->email,
-        'role' => 'staff',
-        'password' => null,
-    ]);
+    app(UpdateUserAction::class)->handle($user, 'New name', $user->email, Role::Staff, null);
 
     expect($user->refresh()->password)->toBe($passwordHash);
 });

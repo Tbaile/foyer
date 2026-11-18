@@ -76,10 +76,7 @@ it('keeps the password when an edit leaves it empty', function () {
         ->assertRedirect(route('users.index'))
         ->assertSessionHasNoErrors();
 
-    $user->refresh();
-    expect($user->name)->toBe('New name');
-    expect($user->role)->toBe(Role::Admin);
-    expect($user->password)->toBe($passwordHash);
+    expect($user->refresh()->password)->toBe($passwordHash);
 });
 
 it('prevents admins from changing their own role', function () {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Users\CreateUserAction;
+use App\Actions\Users\UpdateUserAction;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -37,9 +38,9 @@ class UserController extends Controller
     /**
      * Update a user; an empty password keeps the current one.
      */
-    public function update(UserRequest $request, User $user): RedirectResponse
+    public function update(UserRequest $request, User $user, UpdateUserAction $updateUser): RedirectResponse
     {
-        $user->update(array_filter($request->validated(), fn (mixed $value): bool => $value !== null));
+        $updateUser->handle($user, $request->validated());
 
         return to_route('users.index');
     }

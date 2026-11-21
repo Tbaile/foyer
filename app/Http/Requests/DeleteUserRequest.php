@@ -2,21 +2,17 @@
 
 namespace App\Http\Requests;
 
-use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class DeleteUserRequest extends FormRequest
 {
     /**
-     * Users can't delete themselves.
+     * See UserPolicy::delete(): users can't delete themselves or users whose role they can't give.
      */
     public function authorize(): bool
     {
-        /** @var User $user */
-        $user = $this->route('user');
-
-        return ! $user->is($this->user());
+        return $this->user()->can('delete', $this->route('user'));
     }
 
     /**

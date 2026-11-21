@@ -44,11 +44,13 @@
         "email_placeholder": "e.g. name{'@'}example.com",
         "role": "Role",
         "roles": {
+            "super_admin": "Super-admin",
             "admin": "Admin",
             "staff": "Staff"
         },
         "role_descriptions": {
-            "admin": "Manages users and attendees, imports attendees and checks them in.",
+            "super_admin": "Manages admins, staff and attendees, imports attendees and checks them in.",
+            "admin": "Manages staff and attendees, imports attendees and checks them in.",
             "staff": "Searches attendees and checks them in."
         },
         "own_role_locked": "You cannot change your own role.",

@@ -4,7 +4,7 @@ use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
-it('creates the admin user from the config only once', function () {
+it('creates the super-admin user from the config only once', function () {
     config([
         'auth.admin.email' => 'admin@example.com',
         'auth.admin.password' => 'secret-password',
@@ -17,5 +17,5 @@ it('creates the admin user from the config only once', function () {
 
     $admin = User::firstWhere('email', 'admin@example.com');
     expect(Hash::check('secret-password', $admin->password))->toBeTrue()
-        ->and($admin->role)->toBe(Role::Admin);
+        ->and($admin->role)->toBe(Role::SuperAdmin);
 });

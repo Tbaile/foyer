@@ -31,16 +31,23 @@ import { dropdownIcon } from '@/lib/dropdown';
 import { destroy, store, update } from '@/routes/users';
 import type { Role, User } from '@/types';
 
-type ListedUser = Pick<User, 'id' | 'name' | 'email' | 'role'>;
+// `can` comes from UserPolicy: the page never works out permissions itself.
+type ListedUser = Pick<User, 'id' | 'name' | 'email' | 'role'> & {
+    can: { update: boolean; delete: boolean };
+};
 
-defineProps<{ users: ListedUser[] }>();
+const props = defineProps<{ users: ListedUser[]; assignableRoles: Role[] }>();
 
 const { t } = useI18n();
 
 const page = usePage();
 
+// Your own role is locked, and may not be one you can give.
 const roleOptions = computed(() =>
-    (['admin', 'staff'] as const).map((role) => ({
+    (isEditingSelf.value && editedUser.value
+        ? [editedUser.value.role]
+        : props.assignableRoles
+    ).map((role) => ({
         id: role,
         label: t(`users.roles.${role}`),
         description: t(`users.role_descriptions.${role}`),
@@ -126,7 +133,7 @@ function rowActions(user: ListedUser): NeDropdownItem[] {
             label: t('users.delete'),
             icon: dropdownIcon(faTrash),
             danger: true,
-            disabled: user.id === page.props.auth.user.id,
+            disabled: !user.can.delete,
             action: () => confirmDelete(user),
         },
     ];
@@ -174,14 +181,18 @@ function rowActions(user: ListedUser): NeDropdownItem[] {
                     </NeTableCell>
                     <NeTableCell :data-label="t('users.role')">
                         <NeBadgeV2
-                            :kind="user.role === 'admin' ? 'indigo' : 'gray'"
+                            :kind="user.role === 'staff' ? 'gray' : 'indigo'"
                         >
                             {{ t(`users.roles.${user.role}`) }}
                         </NeBadgeV2>
                     </NeTableCell>
                     <NeTableCell :data-label="t('users.actions')">
                         <div class="-ml-2.5 flex gap-2 md:ml-0 md:justify-end">
-                            <NeButton kind="tertiary" @click="openDrawer(user)">
+                            <NeButton
+                                kind="tertiary"
+                                :disabled="!user.can.update"
+                                @click="openDrawer(user)"
+                            >
                                 <template #prefix>
                                     <FontAwesomeIcon
                                         :icon="faPenToSquare"

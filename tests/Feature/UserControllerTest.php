@@ -20,8 +20,9 @@ it('forbids staff from managing users', function (string $method, string $routeN
     'delete' => ['DELETE', 'users.destroy'],
 ]);
 
-it('lists the users to an admin', function () {
-    $admin = User::factory()->admin()->create();
+it('lists the users to an admin with what they can do on each one', function () {
+    $admin = User::factory()->admin()->create(['name' => 'A admin']);
+    User::factory()->create(['name' => 'B staff']);
 
     $this->actingAs($admin)
         ->get(route('users.index'))
@@ -29,7 +30,10 @@ it('lists the users to an admin', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('users/Index')
             ->where('users.0.email', $admin->email)
-            ->missing('users.0.password'));
+            ->missing('users.0.password')
+            ->where('users.0.can', ['update' => true, 'delete' => false])
+            ->where('users.1.can', ['update' => true, 'delete' => true])
+            ->where('assignableRoles', ['staff']));
 });
 
 it('creates the user and shows the admin the temporary password', function () {
@@ -73,7 +77,7 @@ it('updates a user', function () {
             Role::Admin,
         );
 
-    $this->actingAs(User::factory()->admin()->create())
+    $this->actingAs(User::factory()->superAdmin()->create())
         ->put(route('users.update', $user), [
             'name' => 'New name',
             'email' => $user->email,
@@ -83,6 +87,31 @@ it('updates a user', function () {
         ->assertSessionHasNoErrors()
         ->assertInertiaFlash('toast', ['kind' => 'success', 'title' => 'User updated', 'description' => 'User New name has been updated']);
 });
+
+it('prevents admins from giving roles other than staff', function () {
+    $this->actingAs(User::factory()->admin()->create())
+        ->post(route('users.store'), [
+            'name' => 'Marco Rossi',
+            'email' => 'marco@example.com',
+            'role' => 'admin',
+        ])
+        ->assertSessionHasErrors(['role' => 'You cannot give this role']);
+});
+
+it('forbids admins from editing or deleting other admins', function (string $method, string $routeName) {
+    $otherAdmin = User::factory()->admin()->create();
+
+    $this->actingAs(User::factory()->admin()->create())
+        ->call($method, route($routeName, $otherAdmin), [
+            'name' => $otherAdmin->name,
+            'email' => $otherAdmin->email,
+            'role' => 'admin',
+        ])
+        ->assertForbidden();
+})->with([
+    'edit' => ['PUT', 'users.update'],
+    'delete' => ['DELETE', 'users.destroy'],
+]);
 
 it('prevents admins from changing their own role', function () {
     $admin = User::factory()->admin()->create();

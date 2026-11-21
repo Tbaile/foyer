@@ -18,7 +18,12 @@ class UserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        /** @var User|null $user */
+        $user = $this->route('user');
+
+        return $user
+            ? $this->user()->can('update', $user)
+            : $this->user()->can('create', User::class);
     }
 
     /**
@@ -35,12 +40,13 @@ class UserRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user)],
-            'role' => array_filter([
+            'role' => [
                 'required',
-                Rule::enum(Role::class),
-                // Admins can't demote themselves, or the app could end up without an admin.
-                $isEditingSelf ? Rule::in([$user->role->value]) : null,
-            ]),
+                // Users can't change their own role, so the super-admin can't demote itself.
+                $isEditingSelf
+                    ? Rule::in([$user->role->value])
+                    : Rule::enum(Role::class)->only($this->user()->role->assignableRoles()),
+            ],
         ];
     }
 
@@ -58,6 +64,7 @@ class UserRequest extends FormRequest
             'email.unique' => __('Email address already in use. Enter another one.'),
             'role.required' => __('Select a role'),
             'role.in' => __('You cannot change your own role'),
+            'role.enum' => __('You cannot give this role'),
         ];
     }
 }

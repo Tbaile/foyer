@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
             ['email' => config('auth.admin.email')],
             [
                 'name' => 'Admin',
-                'role' => Role::Admin,
+                'role' => Role::SuperAdmin,
                 'password' => config('auth.admin.password'),
                 'email_verified_at' => now(),
             ],

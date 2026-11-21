@@ -44,11 +44,13 @@
         "email_placeholder": "es. nome{'@'}example.com",
         "role": "Ruolo",
         "roles": {
+            "super_admin": "Super-admin",
             "admin": "Admin",
             "staff": "Staff"
         },
         "role_descriptions": {
-            "admin": "Gestisce utenti e partecipanti, importa i partecipanti e ne registra l'ingresso.",
+            "super_admin": "Gestisce admin, staff e partecipanti, importa i partecipanti e ne registra l'ingresso.",
+            "admin": "Gestisce staff e partecipanti, importa i partecipanti e ne registra l'ingresso.",
             "staff": "Cerca i partecipanti e ne registra l'ingresso."
         },
         "own_role_locked": "Non puoi modificare il tuo ruolo.",

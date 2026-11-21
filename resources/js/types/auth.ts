@@ -11,7 +11,7 @@ export type User = {
 };
 
 // Mirrors app/Enums/Role.php and app/Enums/Permission.php
-export type Role = 'admin' | 'staff';
+export type Role = 'super_admin' | 'admin' | 'staff';
 
 export type Permission =
     | 'users.manage'

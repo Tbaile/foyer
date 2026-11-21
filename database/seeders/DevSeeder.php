@@ -1,0 +1,52 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Enums\Role;
+use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use RuntimeException;
+
+/**
+ * Fills the app with sample data for local development, on a fresh database:
+ * `php artisan migrate:fresh --seed --seeder=DevSeeder`.
+ * Every sample user signs in with the password "password".
+ */
+class DevSeeder extends Seeder
+{
+    use WithoutModelEvents;
+
+    /**
+     * Seed the application's database with sample data.
+     */
+    public function run(): void
+    {
+        // Sample users have a known password, so they must never reach production.
+        if (app()->isProduction()) {
+            throw new RuntimeException('DevSeeder seeds users with a known password and cannot run in production.');
+        }
+
+        $this->call(DatabaseSeeder::class);
+
+        $this->seedUser('Giulia Bianchi', 'giulia.bianchi@example.com', Role::Admin);
+        $this->seedUser('Luca Ferrari', 'luca.ferrari@example.com', Role::Admin, mustChangePassword: true);
+
+        $this->seedUser('Marco Rossi', 'marco.rossi@example.com', Role::Staff);
+        $this->seedUser('Sara Romano', 'sara.romano@example.com', Role::Staff, mustChangePassword: true);
+
+        foreach (['Francesca Colombo', 'Alessandro Ricci', 'Chiara Marino', 'Matteo Greco', 'Elena Bruno', 'Davide Gallo', 'Martina Conti', 'Simone De Luca', 'Valentina Costa', 'Andrea Fontana'] as $name) {
+            $this->seedUser($name, str($name)->lower()->replace(' ', '.')->append('@example.com'), Role::Staff);
+        }
+    }
+
+    private function seedUser(string $name, string $email, Role $role, bool $mustChangePassword = false): void
+    {
+        User::factory()->create([
+            'name' => $name,
+            'email' => $email,
+            'role' => $role,
+            'must_change_password' => $mustChangePassword,
+        ]);
+    }
+}

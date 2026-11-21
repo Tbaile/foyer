@@ -24,12 +24,13 @@ use Illuminate\Support\Str;
  * @property string|null $job_role
  * @property bool $is_sponsor
  * @property bool $allows_photos
+ * @property bool $allows_data_sharing
  * @property Carbon|null $checked_in_at
  * @property int|null $checked_in_by
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['eventbrite_attendee_id', 'order_number', 'first_name', 'last_name', 'email', 'company', 'job_role', 'is_sponsor', 'allows_photos'])]
+#[Fillable(['eventbrite_attendee_id', 'order_number', 'first_name', 'last_name', 'email', 'company', 'job_role', 'is_sponsor', 'allows_photos', 'allows_data_sharing'])]
 class Attendee extends Model
 {
     /** @use HasFactory<AttendeeFactory> */
@@ -43,6 +44,7 @@ class Attendee extends Model
     protected $attributes = [
         'is_sponsor' => false,
         'allows_photos' => false,
+        'allows_data_sharing' => false,
     ];
 
     /**
@@ -55,6 +57,7 @@ class Attendee extends Model
         return [
             'is_sponsor' => 'boolean',
             'allows_photos' => 'boolean',
+            'allows_data_sharing' => 'boolean',
             'checked_in_at' => 'datetime',
         ];
     }

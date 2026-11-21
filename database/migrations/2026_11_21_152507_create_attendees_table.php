@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('job_role')->nullable();
             $table->boolean('is_sponsor')->default(false);
             $table->boolean('allows_photos')->default(false);
+            $table->boolean('allows_data_sharing')->default(false);
             $table->timestamp('checked_in_at')->nullable();
             $table->foreignId('checked_in_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();

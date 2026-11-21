@@ -44,6 +44,7 @@ class DevSeeder extends Seeder
 
         Attendee::factory(150)->create();
         Attendee::factory(10)->create(['allows_photos' => false]);
+        Attendee::factory(30)->create(['allows_data_sharing' => false]);
         Attendee::factory(8)->sponsor()->create();
         Attendee::factory(5)->walkIn()->checkedIn($staff->random())->create();
         Attendee::factory(40)->sequence(fn () => ['checked_in_by' => $staff->random()->id])->checkedIn()->create();

@@ -27,6 +27,7 @@ class AttendeeFactory extends Factory
             'company' => fake()->company(),
             'job_role' => fake()->randomElement(['Tecnico', 'Titolare', 'Commerciale']),
             'allows_photos' => true,
+            'allows_data_sharing' => true,
         ];
     }
 

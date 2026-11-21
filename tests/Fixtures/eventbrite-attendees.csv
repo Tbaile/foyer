@@ -1,101 +1,101 @@
-order_number,first_name,last_name,email,eventbrite_attendee_id,job_role,allows_photos,company,is_sponsor
-11458172250,Vittorio,Marini,pgreco@example.org,17259329214,Commerciale,true,Battaglia-Mariani s.r.l.,false
-14972980460,Rosaria,Bianchi,edamico@example.com,14585461843,Tecnico,true,Gallo-Palmieri Group,false
-12240867266,Flaviana,Villa,prisca68@example.org,18303507458,Titolare,true,Caputo-Basile Group,false
-15750130600,Piccarda,Fontana,liliana.bruno@example.org,17581833976,Tecnico,true,Orlando SPA,false
-15199481448,Eufemia,Conti,romano.claudio@example.net,12659669866,Commerciale,true,Pellegrino-Monti Group,true
-15365993806,Stella,Rizzi,battaglia.bibiana@example.com,10519861633,Commerciale,true,Pagano SPA,false
-14736507562,Marcella,Guerra,vitali.leone@example.org,19267964647,Titolare,true,Caruso-Ferraro s.r.l.,false
-10512690745,Kristel,Ferrara,giovanna59@example.net,17307535777,Titolare,true,Basile Group,false
-10512690745,Ione,Sala,pierina.rizzo@example.org,19892937435,Commerciale,false,Basile Group,false
-10512690745,Gilda,Lombardo,radames53@example.com,15835804089,Commerciale,true,Basile Group,false
-14750657861,Loris,Grassi,pagano.audenico@example.net,17143477589,Tecnico,true,Mariani s.r.l.,false
-17917342989,Donato,De luca,dorlando@example.org,13032632127,Commerciale,true,"Rinaldi, Serra e Silvestri Group",false
-17917342989,Rosolino,Galli,dorlando@example.org,10632421021,Commerciale,true,"Rinaldi, Serra e Silvestri Group",false
-11342410834,Gianantonio,Bianco,rinaldi.ernesto@example.com,18884829994,Tecnico,true,Ruggiero-Guerra s.r.l.,false
-10783066097,Ursula,Martini,mnegri@example.com,14683395374,Tecnico,true,Palumbo-Ferrara s.r.l.,false
-10783066097,Quirino,Cattaneo,romano09@example.net,18815979744,Titolare,false,Palumbo-Ferrara s.r.l.,false
-10783066097,Violante,Galli,giuseppina91@example.com,10579311930,Titolare,true,Palumbo-Ferrara s.r.l.,false
-17152753881,Akira,Gatti,rossi.orfeo@example.net,17524713289,Commerciale,true,Conte-De Santis s.r.l.,false
-18234529495,Walter,Caruso,renato34@example.org,12462143190,Titolare,true,Sorrentino SPA,true
-18234529495,Stefania,Ferraro,renato34@example.org,10924913122,Tecnico,true,Sorrentino SPA,true
-17495003917,Marvin,Donati,rosita49@example.net,15295776167,Titolare,false,Galli Group,false
-13598876377,Fiorenzo,Cattaneo,udonati@example.net,15287782732,Commerciale,true,"Santoro, Testa e Colombo Group",false
-13598876377,Liliana,Gallo,udonati@example.net,17805199983,Titolare,true,"Santoro, Testa e Colombo Group",false
-19936777845,Gregorio,Bernardi,liliana.serra@example.com,10245496300,Commerciale,true,De rosa s.r.l.,false
-19936777845,Cecco,Rossetti,liliana.serra@example.com,13661449157,Commerciale,true,De rosa s.r.l.,false
-19936777845,Nabil,Mazza,urossi@example.org,13437394668,Commerciale,true,De rosa s.r.l.,false
-19798945500,Vincenza,Rizzo,loretta79@example.org,12559678586,Tecnico,true,Longo s.r.l.,false
-19666978562,Soriana,Martinelli,radames.gentile@example.org,12701507139,Tecnico,true,"Grasso, Guerra e Amato e figli",false
-19666978562,Clea,Palumbo,radames.gentile@example.org,18074776324,Tecnico,true,"Grasso, Guerra e Amato e figli",false
-15799000437,Lucia,Montanari,palmieri.giulio@example.com,16367433265,Commerciale,true,Rossi e figli,false
-15754459820,Zelida,Vitali,spalmieri@example.org,10983583939,Commerciale,true,De luca-Mazza e figli,false
-13865286287,Thea,Fiore,enrica26@example.com,15259870041,Commerciale,true,Ricci Group,false
-13865286287,Manuele,De Angelis,fontana.radames@example.org,11211397506,Titolare,true,Ricci Group,false
-19529775731,Veronica,Mazza,dtesta@example.com,18642671587,Titolare,false,Ferrara-Rizzi e figli,false
-19529775731,Pacifico,Lombardi,pellegrini.thea@example.org,16530548795,Commerciale,true,Ferrara-Rizzi e figli,false
-10476141844,Mauro,Costa,cecco21@example.org,12813759124,Tecnico,true,Sorrentino-Serra Group,false
-16673678000,Gian,Coppola,greco.oreste@example.com,17066923560,Tecnico,true,Bianco e figli,false
-13644703842,Monia,Ferrara,galli.manuela@example.com,16896929873,Commerciale,true,Sartori-Valentini SPA,false
-12765230636,Cristyn,Battaglia,vinicio.morelli@example.com,17078236865,Titolare,true,Silvestri-Ferrara e figli,false
-14410198628,Timothy,De Angelis,brigitta.fiore@example.org,16624231600,Tecnico,true,"Rizzi, Ferraro e Orlando s.r.l.",false
-18337968077,Cristyn,Damico,prisca.ricci@example.com,14805727290,Tecnico,true,"Guerra, Vitali e Vitali Group",false
-18337968077,Loredana,Cattaneo,loris57@example.org,11759463461,Titolare,true,"Guerra, Vitali e Vitali Group",false
-18337968077,Riccardo,Costa,armando68@example.net,18341999016,Commerciale,true,"Guerra, Vitali e Vitali Group",false
-18337968077,Bacchisio,Conti,riva.loretta@example.org,10206596458,Tecnico,true,"Guerra, Vitali e Vitali Group",false
-18337968077,Karim,Serra,benedetti.zaccaria@example.net,10617958297,Commerciale,true,"Guerra, Vitali e Vitali Group",false
-16867238047,Sarah,Romano,simona70@example.net,18167490642,Tecnico,true,"Carbone, Moretti e Ferraro e figli",false
-19964991981,Nazzareno,Gatti,cleros76@example.net,14607185654,Titolare,true,"Martino, Esposito e Farina SPA",false
-19020764724,Marcella,Caruso,orinaldi@example.com,13972902667,Titolare,true,Rossetti Group,false
-10931729929,Giorgio,Costa,domiziano.gallo@example.com,15927218750,Titolare,true,Giordano-Donati e figli,false
-12541916968,Jari,Riva,ivilla@example.org,12041207937,Tecnico,true,Negri Group,false
-16094889060,Elisabetta,Rinaldi,wbruno@example.org,13273765703,Tecnico,true,"Messina, Coppola e Fabbri SPA",false
-17819272665,Chiara,Orlando,marisa00@example.net,10586643098,Commerciale,true,"Bianco, Mariani e Rossi Group",false
-17819272665,Ione,Palumbo,lauro25@example.com,15273157971,Tecnico,true,"Bianco, Mariani e Rossi Group",false
-17075598465,Piero,Sorrentino,umorelli@example.org,11479507683,Commerciale,true,"Piras, Testa e Sorrentino Group",false
-11856543968,Gianantonio,Farina,sandra80@example.com,14477181211,Titolare,true,Esposito Group,false
-18869729513,Maddalena,Conte,ferraro.sabatino@example.com,16827835002,Commerciale,true,"Longo, Grassi e Rinaldi e figli",false
-19482754212,Gianfranco,Russo,gallo.arturo@example.net,14800416517,Tecnico,true,"Mancini, Colombo e Mancini Group",false
-15244692468,Gregorio,Longo,lombardo.timothy@example.net,15040823860,Commerciale,false,Rizzi s.r.l.,false
-13960049184,Enrica,Conti,desantis.noemi@example.com,15281157480,Tecnico,true,Montanari s.r.l.,false
-13952478470,Loredana,Sartori,riva.ariel@example.net,14325865358,Tecnico,true,Donati-Ferretti s.r.l.,false
-13952478470,Kociss,Sorrentino,riva.ariel@example.net,11382932614,Tecnico,true,Donati-Ferretti s.r.l.,false
-13952478470,Tolomeo,Basile,esposito.alessio@example.org,18331046984,Titolare,false,Donati-Ferretti s.r.l.,false
-19805901435,Clea,Pagano,ivana.grasso@example.org,11281571185,Commerciale,true,Piras s.r.l.,false
-19098293114,Radames,Romano,vferrari@example.org,13546280883,Commerciale,true,"Pagano, Lombardo e Romano Group",false
-19098293114,Eufemia,Rossetti,barbieri.danthon@example.net,18479255658,Titolare,true,"Pagano, Lombardo e Romano Group",false
-19099563410,Ileana,Ruggiero,concetta.costantini@example.org,11177200390,Tecnico,true,"Benedetti, Vitali e Damico e figli",false
-19099563410,Vera,Sorrentino,amato.romano@example.net,13145852556,Tecnico,true,"Benedetti, Vitali e Damico e figli",false
-19099563410,Rosita,Rizzi,concetta.costantini@example.org,10722924881,Commerciale,true,"Benedetti, Vitali e Damico e figli",false
-19099563410,Teseo,Conte,wtesta@example.net,17308127526,Tecnico,true,"Benedetti, Vitali e Damico e figli",false
-19099563410,Marina,Gallo,artemide62@example.net,17977248782,Tecnico,true,"Benedetti, Vitali e Damico e figli",false
-12256462929,Graziella,Caputo,lgiuliani@example.net,10149940128,Tecnico,true,Sorrentino e figli,false
-12256462929,Kris,Rossi,valdo.ferrara@example.com,18493489980,Titolare,true,Sorrentino e figli,false
-12256462929,Alfonso,Benedetti,lgiuliani@example.net,17216864893,Commerciale,true,Sorrentino e figli,false
-12256462929,Dimitri,Villa,lgiuliani@example.net,16288016301,Titolare,true,Sorrentino e figli,false
-12256462929,Danny,Villa,tommaso.conte@example.org,13110814519,Titolare,true,Sorrentino e figli,false
-15639765458,Franco,Morelli,gianriccardo41@example.org,10774948301,Titolare,true,Fabbri-Montanari s.r.l.,false
-15358820306,Trevis,Romano,bianco.amerigo@example.org,11158627077,Commerciale,true,Sala-Ferrara s.r.l.,false
-19184937073,Zelida,Giuliani,ferrari.rufo@example.com,13807340036,Commerciale,true,Silvestri-Colombo SPA,false
-11878826725,Danilo,Sala,bianchi.alighiero@example.org,13993269365,Commerciale,true,"Grassi, Pellegrini e Martini Group",false
-18830569493,Leonardo,Conti,dsanna@example.net,19443196163,Commerciale,true,Palumbo Group,false
-10884400431,Costantino,Testa,barone.terzo@example.net,11109690922,Titolare,true,Messina SPA,false
-16942937814,Cesidia,Silvestri,serra.antonina@example.org,14549024578,Tecnico,true,Rossi SPA,false
-10198478615,Donato,Orlando,ugiuliani@example.com,16600326451,Commerciale,true,"De Santis, Bernardi e Montanari Group",false
-17901901806,Mauro,Ferrari,romano.thea@example.org,19291560596,Titolare,true,"Barone, Marino e Neri Group",false
-16139617995,Demis,Colombo,orlando.mietta@example.org,13578484645,Commerciale,true,"Ferretti, Greco e Negri Group",false
-13139824851,Concetta,Lombardi,mietta.ruggiero@example.net,15202559807,Titolare,true,Russo SPA,false
-18657188129,Assunta,Fabbri,eusebio36@example.com,13065091290,Titolare,true,Romano s.r.l.,false
-18160871825,Ione,Valentini,jamato@example.com,13075818517,Titolare,true,Fontana e figli,false
-16039690301,Prisca,Sanna,samuel21@example.org,11069580413,Titolare,true,Basile-Mancini s.r.l.,false
-13017217429,Costanzo,Gentile,barone.andrea@example.org,16223363390,Titolare,true,Rizzi Group,false
-13017217429,Dindo,Marini,martini.alessandra@example.org,13163239266,Commerciale,true,Rizzi Group,false
-12787243101,Morgana,Lombardi,veronica.sanna@example.com,15995258945,Tecnico,true,"Caruso, Caruso e De luca e figli",false
-16245942888,Cosetta,Lombardo,maruska.farina@example.org,11909484989,Tecnico,false,"Testa, Barone e D'angelo SPA",true
-19546767749,Joannes,Russo,gdeluca@example.net,18507067401,Tecnico,true,"Bruno, Ruggiero e Valentini Group",false
-19546767749,Sarita,Ferrari,gdeluca@example.net,11629097943,Commerciale,true,"Bruno, Ruggiero e Valentini Group",false
-19546767749,Danilo,Cattaneo,ferraro.flaviana@example.net,17543382402,Titolare,true,"Bruno, Ruggiero e Valentini Group",false
-19546767749,Agostino,Sala,rodolfo.vitale@example.net,14661817107,Commerciale,true,"Bruno, Ruggiero e Valentini Group",false
-19546767749,Michael,Messina,gdeluca@example.net,11068899702,Tecnico,true,"Bruno, Ruggiero e Valentini Group",false
-17146283540,Laerte,Fabbri,moretti.evita@example.com,12467835048,Titolare,true,Gatti-Marini Group,false
-12562136823,Monia,Greco,ivano.damico@example.net,12612954936,Tecnico,true,Gallo e figli,false
+order_number,first_name,last_name,email,eventbrite_attendee_id,job_role,allows_photos,company,is_sponsor,allows_data_sharing
+11458172250,Vittorio,Marini,pgreco@example.org,17259329214,Commerciale,true,Battaglia-Mariani s.r.l.,false,true
+14972980460,Rosaria,Bianchi,edamico@example.com,14585461843,Tecnico,true,Gallo-Palmieri Group,false,true
+12240867266,Flaviana,Villa,prisca68@example.org,18303507458,Titolare,true,Caputo-Basile Group,false,true
+15750130600,Piccarda,Fontana,liliana.bruno@example.org,17581833976,Tecnico,true,Orlando SPA,false,true
+15199481448,Eufemia,Conti,romano.claudio@example.net,12659669866,Commerciale,true,Pellegrino-Monti Group,true,true
+15365993806,Stella,Rizzi,battaglia.bibiana@example.com,10519861633,Commerciale,true,Pagano SPA,false,true
+14736507562,Marcella,Guerra,vitali.leone@example.org,19267964647,Titolare,true,Caruso-Ferraro s.r.l.,false,true
+10512690745,Kristel,Ferrara,giovanna59@example.net,17307535777,Titolare,true,Basile Group,false,true
+10512690745,Ione,Sala,pierina.rizzo@example.org,19892937435,Commerciale,false,Basile Group,false,true
+10512690745,Gilda,Lombardo,radames53@example.com,15835804089,Commerciale,true,Basile Group,false,true
+14750657861,Loris,Grassi,pagano.audenico@example.net,17143477589,Tecnico,true,Mariani s.r.l.,false,false
+17917342989,Donato,De luca,dorlando@example.org,13032632127,Commerciale,true,"Rinaldi, Serra e Silvestri Group",false,true
+17917342989,Rosolino,Galli,dorlando@example.org,10632421021,Commerciale,true,"Rinaldi, Serra e Silvestri Group",false,true
+11342410834,Gianantonio,Bianco,rinaldi.ernesto@example.com,18884829994,Tecnico,true,Ruggiero-Guerra s.r.l.,false,true
+10783066097,Ursula,Martini,mnegri@example.com,14683395374,Tecnico,true,Palumbo-Ferrara s.r.l.,false,true
+10783066097,Quirino,Cattaneo,romano09@example.net,18815979744,Titolare,false,Palumbo-Ferrara s.r.l.,false,true
+10783066097,Violante,Galli,giuseppina91@example.com,10579311930,Titolare,true,Palumbo-Ferrara s.r.l.,false,true
+17152753881,Akira,Gatti,rossi.orfeo@example.net,17524713289,Commerciale,true,Conte-De Santis s.r.l.,false,true
+18234529495,Walter,Caruso,renato34@example.org,12462143190,Titolare,true,Sorrentino SPA,true,true
+18234529495,Stefania,Ferraro,renato34@example.org,10924913122,Tecnico,true,Sorrentino SPA,true,true
+17495003917,Marvin,Donati,rosita49@example.net,15295776167,Titolare,false,Galli Group,false,true
+13598876377,Fiorenzo,Cattaneo,udonati@example.net,15287782732,Commerciale,true,"Santoro, Testa e Colombo Group",false,true
+13598876377,Liliana,Gallo,udonati@example.net,17805199983,Titolare,true,"Santoro, Testa e Colombo Group",false,false
+19936777845,Gregorio,Bernardi,liliana.serra@example.com,10245496300,Commerciale,true,De rosa s.r.l.,false,false
+19936777845,Cecco,Rossetti,liliana.serra@example.com,13661449157,Commerciale,true,De rosa s.r.l.,false,true
+19936777845,Nabil,Mazza,urossi@example.org,13437394668,Commerciale,true,De rosa s.r.l.,false,true
+19798945500,Vincenza,Rizzo,loretta79@example.org,12559678586,Tecnico,true,Longo s.r.l.,false,false
+19666978562,Soriana,Martinelli,radames.gentile@example.org,12701507139,Tecnico,true,"Grasso, Guerra e Amato e figli",false,true
+19666978562,Clea,Palumbo,radames.gentile@example.org,18074776324,Tecnico,true,"Grasso, Guerra e Amato e figli",false,true
+15799000437,Lucia,Montanari,palmieri.giulio@example.com,16367433265,Commerciale,true,Rossi e figli,false,true
+15754459820,Zelida,Vitali,spalmieri@example.org,10983583939,Commerciale,true,De luca-Mazza e figli,false,true
+13865286287,Thea,Fiore,enrica26@example.com,15259870041,Commerciale,true,Ricci Group,false,true
+13865286287,Manuele,De Angelis,fontana.radames@example.org,11211397506,Titolare,true,Ricci Group,false,true
+19529775731,Veronica,Mazza,dtesta@example.com,18642671587,Titolare,false,Ferrara-Rizzi e figli,false,true
+19529775731,Pacifico,Lombardi,pellegrini.thea@example.org,16530548795,Commerciale,true,Ferrara-Rizzi e figli,false,true
+10476141844,Mauro,Costa,cecco21@example.org,12813759124,Tecnico,true,Sorrentino-Serra Group,false,true
+16673678000,Gian,Coppola,greco.oreste@example.com,17066923560,Tecnico,true,Bianco e figli,false,true
+13644703842,Monia,Ferrara,galli.manuela@example.com,16896929873,Commerciale,true,Sartori-Valentini SPA,false,true
+12765230636,Cristyn,Battaglia,vinicio.morelli@example.com,17078236865,Titolare,true,Silvestri-Ferrara e figli,false,true
+14410198628,Timothy,De Angelis,brigitta.fiore@example.org,16624231600,Tecnico,true,"Rizzi, Ferraro e Orlando s.r.l.",false,true
+18337968077,Cristyn,Damico,prisca.ricci@example.com,14805727290,Tecnico,true,"Guerra, Vitali e Vitali Group",false,true
+18337968077,Loredana,Cattaneo,loris57@example.org,11759463461,Titolare,true,"Guerra, Vitali e Vitali Group",false,false
+18337968077,Riccardo,Costa,armando68@example.net,18341999016,Commerciale,true,"Guerra, Vitali e Vitali Group",false,true
+18337968077,Bacchisio,Conti,riva.loretta@example.org,10206596458,Tecnico,true,"Guerra, Vitali e Vitali Group",false,true
+18337968077,Karim,Serra,benedetti.zaccaria@example.net,10617958297,Commerciale,true,"Guerra, Vitali e Vitali Group",false,true
+16867238047,Sarah,Romano,simona70@example.net,18167490642,Tecnico,true,"Carbone, Moretti e Ferraro e figli",false,true
+19964991981,Nazzareno,Gatti,cleros76@example.net,14607185654,Titolare,true,"Martino, Esposito e Farina SPA",false,true
+19020764724,Marcella,Caruso,orinaldi@example.com,13972902667,Titolare,true,Rossetti Group,false,true
+10931729929,Giorgio,Costa,domiziano.gallo@example.com,15927218750,Titolare,true,Giordano-Donati e figli,false,true
+12541916968,Jari,Riva,ivilla@example.org,12041207937,Tecnico,true,Negri Group,false,true
+16094889060,Elisabetta,Rinaldi,wbruno@example.org,13273765703,Tecnico,true,"Messina, Coppola e Fabbri SPA",false,true
+17819272665,Chiara,Orlando,marisa00@example.net,10586643098,Commerciale,true,"Bianco, Mariani e Rossi Group",false,true
+17819272665,Ione,Palumbo,lauro25@example.com,15273157971,Tecnico,true,"Bianco, Mariani e Rossi Group",false,true
+17075598465,Piero,Sorrentino,umorelli@example.org,11479507683,Commerciale,true,"Piras, Testa e Sorrentino Group",false,true
+11856543968,Gianantonio,Farina,sandra80@example.com,14477181211,Titolare,true,Esposito Group,false,true
+18869729513,Maddalena,Conte,ferraro.sabatino@example.com,16827835002,Commerciale,true,"Longo, Grassi e Rinaldi e figli",false,true
+19482754212,Gianfranco,Russo,gallo.arturo@example.net,14800416517,Tecnico,true,"Mancini, Colombo e Mancini Group",false,true
+15244692468,Gregorio,Longo,lombardo.timothy@example.net,15040823860,Commerciale,false,Rizzi s.r.l.,false,true
+13960049184,Enrica,Conti,desantis.noemi@example.com,15281157480,Tecnico,true,Montanari s.r.l.,false,true
+13952478470,Loredana,Sartori,riva.ariel@example.net,14325865358,Tecnico,true,Donati-Ferretti s.r.l.,false,false
+13952478470,Kociss,Sorrentino,riva.ariel@example.net,11382932614,Tecnico,true,Donati-Ferretti s.r.l.,false,false
+13952478470,Tolomeo,Basile,esposito.alessio@example.org,18331046984,Titolare,false,Donati-Ferretti s.r.l.,false,true
+19805901435,Clea,Pagano,ivana.grasso@example.org,11281571185,Commerciale,true,Piras s.r.l.,false,true
+19098293114,Radames,Romano,vferrari@example.org,13546280883,Commerciale,true,"Pagano, Lombardo e Romano Group",false,true
+19098293114,Eufemia,Rossetti,barbieri.danthon@example.net,18479255658,Titolare,true,"Pagano, Lombardo e Romano Group",false,true
+19099563410,Ileana,Ruggiero,concetta.costantini@example.org,11177200390,Tecnico,true,"Benedetti, Vitali e Damico e figli",false,true
+19099563410,Vera,Sorrentino,amato.romano@example.net,13145852556,Tecnico,true,"Benedetti, Vitali e Damico e figli",false,true
+19099563410,Rosita,Rizzi,concetta.costantini@example.org,10722924881,Commerciale,true,"Benedetti, Vitali e Damico e figli",false,true
+19099563410,Teseo,Conte,wtesta@example.net,17308127526,Tecnico,true,"Benedetti, Vitali e Damico e figli",false,true
+19099563410,Marina,Gallo,artemide62@example.net,17977248782,Tecnico,true,"Benedetti, Vitali e Damico e figli",false,true
+12256462929,Graziella,Caputo,lgiuliani@example.net,10149940128,Tecnico,true,Sorrentino e figli,false,true
+12256462929,Kris,Rossi,valdo.ferrara@example.com,18493489980,Titolare,true,Sorrentino e figli,false,false
+12256462929,Alfonso,Benedetti,lgiuliani@example.net,17216864893,Commerciale,true,Sorrentino e figli,false,true
+12256462929,Dimitri,Villa,lgiuliani@example.net,16288016301,Titolare,true,Sorrentino e figli,false,true
+12256462929,Danny,Villa,tommaso.conte@example.org,13110814519,Titolare,true,Sorrentino e figli,false,true
+15639765458,Franco,Morelli,gianriccardo41@example.org,10774948301,Titolare,true,Fabbri-Montanari s.r.l.,false,false
+15358820306,Trevis,Romano,bianco.amerigo@example.org,11158627077,Commerciale,true,Sala-Ferrara s.r.l.,false,true
+19184937073,Zelida,Giuliani,ferrari.rufo@example.com,13807340036,Commerciale,true,Silvestri-Colombo SPA,false,true
+11878826725,Danilo,Sala,bianchi.alighiero@example.org,13993269365,Commerciale,true,"Grassi, Pellegrini e Martini Group",false,true
+18830569493,Leonardo,Conti,dsanna@example.net,19443196163,Commerciale,true,Palumbo Group,false,false
+10884400431,Costantino,Testa,barone.terzo@example.net,11109690922,Titolare,true,Messina SPA,false,true
+16942937814,Cesidia,Silvestri,serra.antonina@example.org,14549024578,Tecnico,true,Rossi SPA,false,false
+10198478615,Donato,Orlando,ugiuliani@example.com,16600326451,Commerciale,true,"De Santis, Bernardi e Montanari Group",false,true
+17901901806,Mauro,Ferrari,romano.thea@example.org,19291560596,Titolare,true,"Barone, Marino e Neri Group",false,false
+16139617995,Demis,Colombo,orlando.mietta@example.org,13578484645,Commerciale,true,"Ferretti, Greco e Negri Group",false,false
+13139824851,Concetta,Lombardi,mietta.ruggiero@example.net,15202559807,Titolare,true,Russo SPA,false,true
+18657188129,Assunta,Fabbri,eusebio36@example.com,13065091290,Titolare,true,Romano s.r.l.,false,true
+18160871825,Ione,Valentini,jamato@example.com,13075818517,Titolare,true,Fontana e figli,false,false
+16039690301,Prisca,Sanna,samuel21@example.org,11069580413,Titolare,true,Basile-Mancini s.r.l.,false,true
+13017217429,Costanzo,Gentile,barone.andrea@example.org,16223363390,Titolare,true,Rizzi Group,false,true
+13017217429,Dindo,Marini,martini.alessandra@example.org,13163239266,Commerciale,true,Rizzi Group,false,false
+12787243101,Morgana,Lombardi,veronica.sanna@example.com,15995258945,Tecnico,true,"Caruso, Caruso e De luca e figli",false,true
+16245942888,Cosetta,Lombardo,maruska.farina@example.org,11909484989,Tecnico,false,"Testa, Barone e D'angelo SPA",true,true
+19546767749,Joannes,Russo,gdeluca@example.net,18507067401,Tecnico,true,"Bruno, Ruggiero e Valentini Group",false,true
+19546767749,Sarita,Ferrari,gdeluca@example.net,11629097943,Commerciale,true,"Bruno, Ruggiero e Valentini Group",false,true
+19546767749,Danilo,Cattaneo,ferraro.flaviana@example.net,17543382402,Titolare,true,"Bruno, Ruggiero e Valentini Group",false,false
+19546767749,Agostino,Sala,rodolfo.vitale@example.net,14661817107,Commerciale,true,"Bruno, Ruggiero e Valentini Group",false,false
+19546767749,Michael,Messina,gdeluca@example.net,11068899702,Tecnico,true,"Bruno, Ruggiero e Valentini Group",false,true
+17146283540,Laerte,Fabbri,moretti.evita@example.com,12467835048,Titolare,true,Gatti-Marini Group,false,true
+12562136823,Monia,Greco,ivano.damico@example.net,12612954936,Tecnico,true,Gallo e figli,false,true

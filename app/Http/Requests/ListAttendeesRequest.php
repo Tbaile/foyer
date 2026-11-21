@@ -20,8 +20,10 @@ class ListAttendeesRequest extends FormRequest
     {
         return [
             'search' => ['nullable', 'string', 'max:100'],
-            'type' => ['nullable', 'in:guest,sponsor'],
-            'status' => ['nullable', 'in:checked_in,not_checked_in'],
+            'type' => ['nullable', 'array'],
+            'type.*' => ['in:guest,sponsor'],
+            'status' => ['nullable', 'array'],
+            'status.*' => ['in:checked_in,not_checked_in'],
             'per_page' => ['nullable', 'integer', 'in:10,25,50,100'],
         ];
     }

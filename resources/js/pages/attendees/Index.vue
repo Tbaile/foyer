@@ -1,17 +1,28 @@
 <script setup lang="ts">
 import {
+    faCirclePlus,
     faIdBadge,
     faMagnifyingGlass,
+    faPenToSquare,
+    faTrash,
 } from '@fortawesome/free-solid-svg-icons';
-import { Head, router } from '@inertiajs/vue3';
-import type { NeDropdownFilterV2Option } from '@nethesis/vue-components';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { Head, router, useForm, usePage } from '@inertiajs/vue3';
+import type {
+    NeDropdownFilterV2Option,
+    NeDropdownItem,
+} from '@nethesis/vue-components';
 import {
     NeBadgeV2,
     NeButton,
+    NeCheckbox,
+    NeDropdown,
     NeDropdownFilterV2,
     NeEmptyState,
     NeHeading,
+    NeModal,
     NePaginator,
+    NeSpinner,
     NeTable,
     NeTableBody,
     NeTableCell,
@@ -20,11 +31,15 @@ import {
     NeTableRow,
     NeTextInput,
 } from '@nethesis/vue-components';
-import { watchDebounced } from '@vueuse/core';
+import { useDebounceFn } from '@vueuse/core';
+import type { ComputedRef, Ref } from 'vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { index } from '@/routes/attendees';
+import AppDrawer from '@/components/AppDrawer.vue';
+import { useUpdatingIndicator } from '@/composables/useUpdatingIndicator';
+import { dropdownIcon } from '@/lib/dropdown';
+import { destroy, index, store, update } from '@/routes/attendees';
 
 type ListedAttendee = {
     id: number;
@@ -32,12 +47,12 @@ type ListedAttendee = {
     last_name: string;
     email: string;
     company: string | null;
+    job_role: string | null;
     is_sponsor: boolean;
+    allows_photos: boolean;
+    allows_data_sharing: boolean;
     checked_in_at: string | null;
 };
-
-type Type = 'guest' | 'sponsor';
-type Status = 'checked_in' | 'not_checked_in';
 
 const props = defineProps<{
     // A Laravel paginator: only the fields the page reads.
@@ -47,10 +62,15 @@ const props = defineProps<{
         per_page: number;
         total: number;
     };
-    filters: { search?: string; type?: Type; status?: Status };
+    filters: { search?: string; type?: string[]; status?: string[] };
 }>();
 
 const { t } = useI18n();
+
+// What the signed in user may do comes from the server, through the shared permissions.
+const permissions = usePage().props.auth.permissions;
+const canEdit = permissions.includes('attendees.edit');
+const canDelete = permissions.includes('attendees.delete');
 
 const typeOptions = computed<NeDropdownFilterV2Option[]>(() =>
     (['guest', 'sponsor'] as const).map((type) => ({
@@ -66,26 +86,50 @@ const statusOptions = computed<NeDropdownFilterV2Option[]>(() =>
 );
 
 // The filters start from the query string, so a reload or a shared link keeps them.
+// They hold ids, so the labels of the selected options follow the language.
 const search = ref(props.filters.search ?? '');
-const typeFilter = ref<NeDropdownFilterV2Option[]>(
-    typeOptions.value.filter((option) => option.id === props.filters.type),
-);
-const statusFilter = ref<NeDropdownFilterV2Option[]>(
-    statusOptions.value.filter((option) => option.id === props.filters.status),
-);
+const types = ref(props.filters.type ?? []);
+const statuses = ref(props.filters.status ?? []);
+
+/**
+ * The v-model of a dropdown filter: the options of the selected ids; a new selection reloads the list.
+ */
+function filterModel(
+    ids: Ref<string[]>,
+    options: ComputedRef<NeDropdownFilterV2Option[]>,
+) {
+    return computed({
+        get: () =>
+            options.value.filter((option) => ids.value.includes(option.id)),
+        set: (selected: NeDropdownFilterV2Option[]) => {
+            ids.value = selected.map((option) => option.id);
+            load();
+        },
+    });
+}
+const typeFilter = filterModel(types, typeOptions);
+const statusFilter = filterModel(statuses, statusOptions);
 
 // From the server, not the inputs: while a search loads, the rows still match the old filters.
 const isFiltered = computed(() => Object.keys(props.filters).length > 0);
+const hasNoAttendees = computed(
+    () => props.attendees.total === 0 && !isFiltered.value,
+);
 
-const isLoading = ref(false);
+// The rows stay on screen while they reload, with "Updating…" if it takes a while.
+const {
+    isShown: isUpdating,
+    start: startUpdating,
+    stop: stopUpdating,
+} = useUpdatingIndicator();
 
 function load(page = 1, perPage = props.attendees.per_page) {
     router.get(
         index().url,
         {
             search: search.value || undefined,
-            type: typeFilter.value[0]?.id,
-            status: statusFilter.value[0]?.id,
+            type: types.value.length ? types.value : undefined,
+            status: statuses.value.length ? statuses.value : undefined,
             page: page > 1 ? page : undefined,
             per_page: perPage !== 25 ? perPage : undefined,
         },
@@ -93,20 +137,106 @@ function load(page = 1, perPage = props.attendees.per_page) {
             preserveState: true,
             preserveScroll: true,
             replace: true,
-            onStart: () => (isLoading.value = true),
-            onFinish: () => (isLoading.value = false),
+            onStart: startUpdating,
+            onFinish: stopUpdating,
         },
     );
 }
 
 // Any change to the filters starts again from the first page.
-watchDebounced(search, () => load(), { debounce: 300 });
+const loadAfterTyping = useDebounceFn(() => load(), 300);
 
 function resetFilters() {
     search.value = '';
-    typeFilter.value = [];
-    statusFilter.value = [];
+    types.value = [];
+    statuses.value = [];
     load();
+}
+
+// The attendee being edited; null while adding one.
+const editedAttendee = ref<ListedAttendee | null>(null);
+const isDrawerShown = ref(false);
+
+const form = useForm({
+    first_name: '',
+    last_name: '',
+    email: '',
+    company: '',
+    job_role: '',
+    is_sponsor: false,
+    allows_photos: false,
+    allows_data_sharing: false,
+});
+
+function openDrawer(attendee: ListedAttendee | null) {
+    editedAttendee.value = attendee;
+    form.defaults({
+        first_name: attendee?.first_name ?? '',
+        last_name: attendee?.last_name ?? '',
+        email: attendee?.email ?? '',
+        company: attendee?.company ?? '',
+        job_role: attendee?.job_role ?? '',
+        is_sponsor: attendee?.is_sponsor ?? false,
+        allows_photos: attendee?.allows_photos ?? false,
+        allows_data_sharing: attendee?.allows_data_sharing ?? false,
+    });
+    form.reset();
+    form.clearErrors();
+    isDrawerShown.value = true;
+}
+
+function save() {
+    const route = editedAttendee.value
+        ? update(editedAttendee.value.id)
+        : store();
+
+    form.transform((data) => ({
+        ...data,
+        company: data.company || null,
+        job_role: data.job_role || null,
+    })).submit(route, {
+        preserveState: true,
+        preserveScroll: true,
+        onSuccess: () => (isDrawerShown.value = false),
+    });
+}
+
+// Kept after the modal closes, so its text doesn't empty during the closing animation.
+const deletedAttendee = ref<ListedAttendee | null>(null);
+const isDeleteModalShown = ref(false);
+const isDeleting = ref(false);
+
+function confirmDelete(attendee: ListedAttendee) {
+    deletedAttendee.value = attendee;
+    isDeleteModalShown.value = true;
+}
+
+function deleteAttendee() {
+    if (!deletedAttendee.value) {
+        return;
+    }
+
+    router.visit(destroy(deletedAttendee.value.id), {
+        preserveState: true,
+        preserveScroll: true,
+        onStart: () => (isDeleting.value = true),
+        onFinish: () => {
+            isDeleting.value = false;
+            isDeleteModalShown.value = false;
+        },
+    });
+}
+
+function rowActions(attendee: ListedAttendee): NeDropdownItem[] {
+    return [
+        {
+            id: 'delete',
+            label: t('attendees.delete'),
+            icon: dropdownIcon(faTrash),
+            danger: true,
+            action: () => confirmDelete(attendee),
+        },
+    ];
 }
 </script>
 
@@ -114,9 +244,26 @@ function resetFilters() {
     <div>
         <Head :title="t('attendees.title')" />
         <NeHeading tag="h1" class="mb-2">{{ t('attendees.title') }}</NeHeading>
-        <p class="mb-8 max-w-2xl text-tertiary-neutral">
-            {{ t('attendees.description') }}
-        </p>
+        <div
+            class="mb-8 grid gap-x-4 gap-y-2 @lg:grid-cols-[1fr_auto] @lg:items-center"
+        >
+            <p class="max-w-2xl text-tertiary-neutral">
+                {{ t('attendees.description') }}
+            </p>
+            <!-- With no attendee yet, the button is only in the empty state, to keep one primary button. -->
+            <NeButton
+                v-if="canEdit && !hasNoAttendees"
+                kind="primary"
+                size="lg"
+                class="mt-2 justify-self-start @lg:mt-0"
+                @click="openDrawer(null)"
+            >
+                <template #prefix>
+                    <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
+                </template>
+                {{ t('attendees.add') }}
+            </NeButton>
+        </div>
         <div class="mb-6 flex flex-wrap items-center gap-4">
             <NeTextInput
                 v-model="search"
@@ -125,10 +272,11 @@ function resetFilters() {
                 :aria-label="t('attendees.filter')"
                 :clear-search-label="t('attendees.clear_search')"
                 class="max-w-48 @sm:max-w-sm"
+                @update:model-value="loadAfterTyping"
             />
             <NeDropdownFilterV2
                 v-model="typeFilter"
-                kind="radio"
+                kind="checkbox"
                 :label="t('attendees.type')"
                 :options="typeOptions"
                 :clear-filter-label="t('attendees.clear_filter')"
@@ -139,11 +287,10 @@ function resetFilters() {
                 :options-filter-placeholder="
                     t('attendees.options_filter_placeholder')
                 "
-                @update:model-value="load()"
             />
             <NeDropdownFilterV2
                 v-model="statusFilter"
-                kind="radio"
+                kind="checkbox"
                 :label="t('attendees.status')"
                 :options="statusOptions"
                 :clear-filter-label="t('attendees.clear_filter')"
@@ -154,19 +301,38 @@ function resetFilters() {
                 :options-filter-placeholder="
                     t('attendees.options_filter_placeholder')
                 "
-                @update:model-value="load()"
             />
             <NeButton kind="tertiary" @click="resetFilters">
                 {{ t('attendees.reset_filters') }}
             </NeButton>
+            <div
+                v-if="isUpdating"
+                class="flex items-center gap-2 text-tertiary-neutral"
+                role="status"
+            >
+                <NeSpinner size="4" />
+                {{ t('common.updating') }}
+            </div>
         </div>
 
         <NeEmptyState
-            v-if="attendees.total === 0 && !isFiltered"
+            v-if="hasNoAttendees"
             :icon="faIdBadge"
             :title="t('attendees.no_attendees')"
             class="bg-elevation-0"
-        />
+        >
+            <NeButton
+                v-if="canEdit"
+                kind="primary"
+                size="lg"
+                @click="openDrawer(null)"
+            >
+                <template #prefix>
+                    <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
+                </template>
+                {{ t('attendees.add') }}
+            </NeButton>
+        </NeEmptyState>
         <NeEmptyState
             v-else-if="attendees.total === 0"
             :icon="faMagnifyingGlass"
@@ -178,17 +344,15 @@ function resetFilters() {
                 {{ t('attendees.reset_filters') }}
             </NeButton>
         </NeEmptyState>
-        <NeTable
-            v-else
-            :aria-label="t('attendees.title')"
-            card-breakpoint="md"
-            :loading="isLoading"
-        >
+        <NeTable v-else :aria-label="t('attendees.title')" card-breakpoint="md">
             <NeTableHead>
                 <NeTableHeadCell>{{ t('attendees.name') }}</NeTableHeadCell>
                 <NeTableHeadCell>{{ t('attendees.company') }}</NeTableHeadCell>
                 <NeTableHeadCell>{{ t('attendees.email') }}</NeTableHeadCell>
                 <NeTableHeadCell>{{ t('attendees.status') }}</NeTableHeadCell>
+                <NeTableHeadCell v-if="canEdit">
+                    <!-- no header for actions -->
+                </NeTableHeadCell>
             </NeTableHead>
             <NeTableBody>
                 <NeTableRow
@@ -220,6 +384,32 @@ function resetFilters() {
                             }}
                         </NeBadgeV2>
                     </NeTableCell>
+                    <NeTableCell
+                        v-if="canEdit"
+                        :data-label="t('attendees.actions')"
+                    >
+                        <div class="-ml-2.5 flex gap-2 md:ml-0 md:justify-end">
+                            <NeButton
+                                kind="tertiary"
+                                @click="openDrawer(attendee)"
+                            >
+                                <template #prefix>
+                                    <FontAwesomeIcon
+                                        :icon="faPenToSquare"
+                                        class="h-4 w-4"
+                                        aria-hidden="true"
+                                    />
+                                </template>
+                                {{ t('attendees.edit') }}
+                            </NeButton>
+                            <NeDropdown
+                                v-if="canDelete"
+                                :items="rowActions(attendee)"
+                                align-to-right
+                                :open-menu-aria-label="t('attendees.open_menu')"
+                            />
+                        </div>
+                    </NeTableCell>
                 </NeTableRow>
             </NeTableBody>
             <template #paginator>
@@ -238,5 +428,123 @@ function resetFilters() {
                 />
             </template>
         </NeTable>
+
+        <AppDrawer
+            :is-shown="isDrawerShown"
+            :title="
+                editedAttendee
+                    ? t('attendees.edit_attendee')
+                    : t('attendees.add')
+            "
+            @close="isDrawerShown = false"
+        >
+            <!-- Enter in a field submits the form -->
+            <form id="attendee-form" @submit.prevent="save">
+                <div class="space-y-6">
+                    <NeTextInput
+                        v-model="form.first_name"
+                        :label="t('attendees.first_name')"
+                        :invalid-message="form.errors.first_name"
+                        :disabled="form.processing"
+                        autocomplete="off"
+                    />
+                    <NeTextInput
+                        v-model="form.last_name"
+                        :label="t('attendees.last_name')"
+                        :invalid-message="form.errors.last_name"
+                        :disabled="form.processing"
+                        autocomplete="off"
+                    />
+                    <NeTextInput
+                        v-model="form.email"
+                        :label="t('attendees.email')"
+                        :placeholder="t('attendees.email_placeholder')"
+                        :invalid-message="form.errors.email"
+                        :disabled="form.processing"
+                        type="email"
+                        autocomplete="off"
+                    />
+                    <NeTextInput
+                        v-model="form.company"
+                        :label="t('attendees.company')"
+                        :invalid-message="form.errors.company"
+                        :disabled="form.processing"
+                        optional
+                        :optional-label="t('attendees.optional')"
+                        autocomplete="off"
+                    />
+                    <NeTextInput
+                        v-model="form.job_role"
+                        :label="t('attendees.job_role')"
+                        :invalid-message="form.errors.job_role"
+                        :disabled="form.processing"
+                        optional
+                        :optional-label="t('attendees.optional')"
+                        autocomplete="off"
+                    />
+                    <NeCheckbox
+                        v-model="form.is_sponsor"
+                        :label="t('attendees.is_sponsor')"
+                        :disabled="form.processing"
+                    />
+                    <NeCheckbox
+                        v-model="form.allows_photos"
+                        :label="t('attendees.allows_photos')"
+                        :disabled="form.processing"
+                    />
+                    <NeCheckbox
+                        v-model="form.allows_data_sharing"
+                        :label="t('attendees.allows_data_sharing')"
+                        :disabled="form.processing"
+                    />
+                </div>
+            </form>
+            <template #footer>
+                <NeButton
+                    kind="tertiary"
+                    size="lg"
+                    :disabled="form.processing"
+                    @click="isDrawerShown = false"
+                >
+                    {{ t('common.cancel') }}
+                </NeButton>
+                <NeButton
+                    type="submit"
+                    form="attendee-form"
+                    kind="primary"
+                    size="lg"
+                    :disabled="form.processing"
+                    :loading="form.processing"
+                >
+                    {{
+                        editedAttendee
+                            ? t('attendees.save')
+                            : t('attendees.add')
+                    }}
+                </NeButton>
+            </template>
+        </AppDrawer>
+
+        <NeModal
+            :visible="isDeleteModalShown"
+            kind="warning"
+            :title="t('attendees.delete_attendee')"
+            :primary-label="t('attendees.delete')"
+            primary-button-kind="danger"
+            :primary-button-loading="isDeleting"
+            :primary-button-disabled="isDeleting"
+            :cancel-label="t('common.cancel')"
+            :close-aria-label="t('common.close')"
+            @primary-click="deleteAttendee"
+            @close="isDeleteModalShown = false"
+        >
+            <p>
+                {{
+                    t('attendees.delete_description', {
+                        name: `${deletedAttendee?.first_name} ${deletedAttendee?.last_name}`,
+                    })
+                }}
+            </p>
+        </NeModal>
     </div>
 </template>

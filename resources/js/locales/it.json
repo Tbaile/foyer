@@ -1,7 +1,8 @@
 {
     "common": {
         "cancel": "Annulla",
-        "close": "Chiudi"
+        "close": "Chiudi",
+        "updating": "Aggiornamento…"
     },
     "login": {
         "title": "Accedi",
@@ -51,7 +52,7 @@
         "role_descriptions": {
             "super_admin": "Gestisce admin, staff e partecipanti, importa i partecipanti e ne registra l'ingresso.",
             "admin": "Gestisce staff e partecipanti, importa i partecipanti e ne registra l'ingresso.",
-            "staff": "Cerca i partecipanti e ne registra l'ingresso."
+            "staff": "Cerca, aggiunge e modifica i partecipanti e ne registra l'ingresso."
         },
         "own_role_locked": "Non puoi modificare il tuo ruolo.",
         "close": "Chiudi",
@@ -115,6 +116,23 @@
         "next_page": "Vai alla pagina successiva",
         "pagination": "Paginazione",
         "range_of_total": "di",
-        "page_size": "Mostra"
+        "page_size": "Mostra",
+        "add": "Aggiungi partecipante",
+        "edit": "Modifica",
+        "edit_attendee": "Modifica partecipante",
+        "delete": "Elimina",
+        "delete_attendee": "Elimina partecipante",
+        "delete_description": "Il partecipante {name} verrà eliminato definitivamente.",
+        "open_menu": "Apri menu",
+        "actions": "Azioni",
+        "first_name": "Nome",
+        "last_name": "Cognome",
+        "email_placeholder": "es. nome{'@'}example.com",
+        "job_role": "Ruolo aziendale",
+        "optional": "Opzionale",
+        "is_sponsor": "Sponsor",
+        "allows_photos": "Autorizza foto e video",
+        "save": "Salva",
+        "allows_data_sharing": "Autorizza la condivisione dei dati con gli sponsor"
     }
 }

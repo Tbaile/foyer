@@ -16,8 +16,8 @@ export type Role = 'super_admin' | 'admin' | 'staff';
 export type Permission =
     | 'users.manage'
     | 'attendees.view'
-    | 'attendees.create'
-    | 'attendees.manage'
+    | 'attendees.edit'
+    | 'attendees.delete'
     | 'attendees.import'
     | 'attendees.check-in';
 

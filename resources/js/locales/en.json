@@ -1,7 +1,8 @@
 {
     "common": {
         "cancel": "Cancel",
-        "close": "Close"
+        "close": "Close",
+        "updating": "Updating…"
     },
     "login": {
         "title": "Sign in",
@@ -51,7 +52,7 @@
         "role_descriptions": {
             "super_admin": "Manages admins, staff and attendees, imports attendees and checks them in.",
             "admin": "Manages staff and attendees, imports attendees and checks them in.",
-            "staff": "Searches attendees and checks them in."
+            "staff": "Searches, adds and edits attendees, and checks them in."
         },
         "own_role_locked": "You cannot change your own role.",
         "close": "Close",
@@ -115,6 +116,23 @@
         "next_page": "Go to next page",
         "pagination": "Pagination",
         "range_of_total": "of",
-        "page_size": "Show"
+        "page_size": "Show",
+        "add": "Add attendee",
+        "edit": "Edit",
+        "edit_attendee": "Edit attendee",
+        "delete": "Delete",
+        "delete_attendee": "Delete attendee",
+        "delete_description": "Attendee {name} will be permanently deleted.",
+        "open_menu": "Open menu",
+        "actions": "Actions",
+        "first_name": "First name",
+        "last_name": "Last name",
+        "email_placeholder": "e.g. name{'@'}example.com",
+        "job_role": "Job role",
+        "optional": "Optional",
+        "is_sponsor": "Sponsor",
+        "allows_photos": "Allows photos and videos",
+        "save": "Save",
+        "allows_data_sharing": "Allows sharing data with sponsors"
     }
 }

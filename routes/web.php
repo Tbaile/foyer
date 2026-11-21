@@ -26,6 +26,12 @@ Route::middleware('auth')->group(function () {
         Route::get('attendees', [AttendeeController::class, 'index'])
             ->name('attendees.index')
             ->middleware('can:'.Permission::ViewAttendees->value);
+        Route::resource('attendees', AttendeeController::class)
+            ->only(['store', 'update'])
+            ->middleware('can:'.Permission::EditAttendees->value);
+        Route::resource('attendees', AttendeeController::class)
+            ->only(['destroy'])
+            ->middleware('can:'.Permission::DeleteAttendees->value);
 
         Route::resource('users', UserController::class)
             ->only(['index', 'store', 'update', 'destroy'])

@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\Permission;
+use App\Http\Controllers\AttendeeController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\UserController;
@@ -21,6 +22,10 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware(EnsurePasswordIsChanged::class)->group(function () {
         Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+
+        Route::get('attendees', [AttendeeController::class, 'index'])
+            ->name('attendees.index')
+            ->middleware('can:'.Permission::ViewAttendees->value);
 
         Route::resource('users', UserController::class)
             ->only(['index', 'store', 'update', 'destroy'])

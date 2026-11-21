@@ -83,5 +83,38 @@
             "number": "At least one number (0-9)",
             "special_character": "At least one special character (!{'@'}#$%…)"
         }
+    },
+    "attendees": {
+        "title": "Attendees",
+        "description": "List of the people registered for the event, with their company and check-in status.",
+        "filter": "Filter attendees",
+        "clear_search": "Clear search",
+        "name": "Name",
+        "email": "Email address",
+        "company": "Company",
+        "type": "Type",
+        "types": {
+            "guest": "Guest",
+            "sponsor": "Sponsor"
+        },
+        "status": "Status",
+        "statuses": {
+            "checked_in": "Checked in",
+            "not_checked_in": "Not checked in"
+        },
+        "clear_filter": "Clear selection",
+        "open_filter": "Open filter",
+        "no_options": "No options",
+        "more_options_hidden": "Continue typing to show more options",
+        "options_filter_placeholder": "Filter options",
+        "reset_filters": "Reset filters",
+        "no_attendees": "No attendees registered",
+        "no_attendees_found": "No attendees found",
+        "try_changing_filters": "Try changing your search filters.",
+        "previous_page": "Go to previous page",
+        "next_page": "Go to next page",
+        "pagination": "Pagination",
+        "range_of_total": "of",
+        "page_size": "Show"
     }
 }

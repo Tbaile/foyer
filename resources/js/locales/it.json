@@ -83,5 +83,38 @@
             "number": "Almeno un numero (0-9)",
             "special_character": "Almeno un carattere speciale (!{'@'}#$%…)"
         }
+    },
+    "attendees": {
+        "title": "Partecipanti",
+        "description": "Elenco delle persone registrate all'evento, con azienda e stato dell'ingresso.",
+        "filter": "Filtra partecipanti",
+        "clear_search": "Azzera ricerca",
+        "name": "Nome",
+        "email": "Indirizzo email",
+        "company": "Azienda",
+        "type": "Tipo",
+        "types": {
+            "guest": "Ospite",
+            "sponsor": "Sponsor"
+        },
+        "status": "Stato",
+        "statuses": {
+            "checked_in": "Ingresso registrato",
+            "not_checked_in": "Ingresso non registrato"
+        },
+        "clear_filter": "Azzera selezione",
+        "open_filter": "Apri filtro",
+        "no_options": "Nessuna opzione",
+        "more_options_hidden": "Continua a digitare per mostrare altre opzioni",
+        "options_filter_placeholder": "Filtra opzioni",
+        "reset_filters": "Reimposta filtri",
+        "no_attendees": "Nessun partecipante registrato",
+        "no_attendees_found": "Nessun partecipante trovato",
+        "try_changing_filters": "Prova a modificare i filtri di ricerca.",
+        "previous_page": "Vai alla pagina precedente",
+        "next_page": "Vai alla pagina successiva",
+        "pagination": "Paginazione",
+        "range_of_total": "di",
+        "page_size": "Mostra"
     }
 }

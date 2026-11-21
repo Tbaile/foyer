@@ -9,6 +9,7 @@ enum Permission: string
 {
     case ManageUsers = 'users.manage';
     case ViewAttendees = 'attendees.view';
+    case CreateAttendees = 'attendees.create';
     case ManageAttendees = 'attendees.manage';
     case ImportAttendees = 'attendees.import';
     case CheckIn = 'attendees.check-in';

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\Role;
+use App\Models\Attendee;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -38,6 +39,14 @@ class DevSeeder extends Seeder
         foreach (['Francesca Colombo', 'Alessandro Ricci', 'Chiara Marino', 'Matteo Greco', 'Elena Bruno', 'Davide Gallo', 'Martina Conti', 'Simone De Luca', 'Valentina Costa', 'Andrea Fontana'] as $name) {
             $this->seedUser($name, str($name)->lower()->replace(' ', '.')->append('@example.com'), Role::Staff);
         }
+
+        $staff = User::where('role', Role::Staff)->get();
+
+        Attendee::factory(150)->create();
+        Attendee::factory(10)->create(['allows_photos' => false]);
+        Attendee::factory(8)->sponsor()->create();
+        Attendee::factory(5)->walkIn()->checkedIn($staff->random())->create();
+        Attendee::factory(40)->sequence(fn () => ['checked_in_by' => $staff->random()->id])->checkedIn()->create();
     }
 
     private function seedUser(string $name, string $email, Role $role, bool $mustChangePassword = false): void

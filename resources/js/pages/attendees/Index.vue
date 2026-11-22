@@ -16,7 +16,6 @@ import type {
 import {
     NeBadgeV2,
     NeButton,
-    NeCheckbox,
     NeDropdown,
     NeDropdownFilterV2,
     NeEmptyState,
@@ -40,6 +39,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import AppDrawer from '@/components/AppDrawer.vue';
+import AttendeeForm from '@/components/AttendeeForm.vue';
 import { useUpdatingIndicator } from '@/composables/useUpdatingIndicator';
 import { dropdownIcon } from '@/lib/dropdown';
 import {
@@ -511,67 +511,13 @@ function rowActions(attendee: ListedAttendee): NeDropdownItem[] {
             "
             @close="isDrawerShown = false"
         >
-            <!-- Enter in a field submits the form -->
-            <form id="attendee-form" @submit.prevent="save">
-                <div class="space-y-6">
-                    <NeTextInput
-                        v-model="form.first_name"
-                        :label="t('attendees.first_name')"
-                        :invalid-message="form.errors.first_name"
-                        :disabled="form.processing"
-                        autocomplete="off"
-                    />
-                    <NeTextInput
-                        v-model="form.last_name"
-                        :label="t('attendees.last_name')"
-                        :invalid-message="form.errors.last_name"
-                        :disabled="form.processing"
-                        autocomplete="off"
-                    />
-                    <NeTextInput
-                        v-model="form.email"
-                        :label="t('attendees.email')"
-                        :placeholder="t('attendees.email_placeholder')"
-                        :invalid-message="form.errors.email"
-                        :disabled="form.processing"
-                        type="email"
-                        autocomplete="off"
-                    />
-                    <NeTextInput
-                        v-model="form.company"
-                        :label="t('attendees.company')"
-                        :invalid-message="form.errors.company"
-                        :disabled="form.processing"
-                        optional
-                        :optional-label="t('attendees.optional')"
-                        autocomplete="off"
-                    />
-                    <NeTextInput
-                        v-model="form.job_role"
-                        :label="t('attendees.job_role')"
-                        :invalid-message="form.errors.job_role"
-                        :disabled="form.processing"
-                        optional
-                        :optional-label="t('attendees.optional')"
-                        autocomplete="off"
-                    />
-                    <NeCheckbox
-                        v-model="form.is_sponsor"
-                        :label="t('attendees.is_sponsor')"
-                        :disabled="form.processing"
-                    />
-                    <NeCheckbox
-                        v-model="form.allows_photos"
-                        :label="t('attendees.allows_photos')"
-                        :disabled="form.processing"
-                    />
-                    <NeCheckbox
-                        v-model="form.allows_data_sharing"
-                        :label="t('attendees.allows_data_sharing')"
-                        :disabled="form.processing"
-                    />
-                </div>
-            </form>
+            <AttendeeForm
+                id="attendee-form"
+                v-model:fields="form"
+                :errors="form.errors"
+                :disabled="form.processing"
+                @submit="save"
+            />
             <template #footer>
                 <NeButton
                     kind="tertiary"

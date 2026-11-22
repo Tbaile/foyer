@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -27,6 +28,7 @@ use Illuminate\Support\Str;
  * @property bool $allows_data_sharing
  * @property Carbon|null $checked_in_at
  * @property int|null $checked_in_by
+ * @property-read User|null $checkedInBy
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -63,15 +65,26 @@ class Attendee extends Model
     }
 
     /**
-     * Attendees whose name, email or company contain every word of the term, so "mario rossi" finds Mario Rossi.
+     * The staff member who checked the attendee in.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function checkedInBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'checked_in_by');
+    }
+
+    /**
+     * Attendees whose columns contain every word of the term, so "mario rossi" finds Mario Rossi.
      *
      * @param  Builder<self>  $query
+     * @param  list<string>  $columns  by default name, email and company
      */
     #[Scope]
-    protected function search(Builder $query, ?string $term): void
+    protected function search(Builder $query, ?string $term, array $columns = ['first_name', 'last_name', 'email', 'company']): void
     {
         foreach (array_filter(explode(' ', Str::squish($term ?? ''))) as $word) {
-            $query->whereAny(['first_name', 'last_name', 'email', 'company'], 'ilike', "%{$word}%");
+            $query->whereAny($columns, 'ilike', "%{$word}%");
         }
     }
 }

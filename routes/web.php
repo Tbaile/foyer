@@ -4,6 +4,7 @@ use App\Enums\Permission;
 use App\Http\Controllers\AttendeeController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\CheckInController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsurePasswordIsChanged;
 use Illuminate\Support\Facades\Route;
@@ -32,6 +33,12 @@ Route::middleware('auth')->group(function () {
         Route::resource('attendees', AttendeeController::class)
             ->only(['destroy'])
             ->middleware('can:'.Permission::DeleteAttendees->value);
+
+        Route::middleware('can:'.Permission::CheckIn->value)->group(function () {
+            Route::get('check-in', [CheckInController::class, 'index'])->name('check-in.index');
+            Route::post('attendees/{attendee}/check-in', [CheckInController::class, 'store'])->name('check-in.store');
+            Route::delete('attendees/{attendee}/check-in', [CheckInController::class, 'destroy'])->name('check-in.destroy');
+        });
 
         Route::resource('users', UserController::class)
             ->only(['index', 'store', 'update', 'destroy'])

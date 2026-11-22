@@ -1,7 +1,9 @@
 {
     "(and :count more error)": "(e :count altro errore)",
     "(and :count more errors)": "(e :count altro errore)|(e :count altri errori)|(e :count altri errori)",
+    ":name was already checked in at :time by :user": "L'ingresso di :name è già stato registrato alle :time da :user",
     "A decryption key is required.": "Una chiave di decrittazione è richiesta.",
+    "a deleted user": "un utente eliminato",
     "A Timeout Occurred": "Un timeout è avvenuto",
     "Accept": "Accettare",
     "Accepted": "Accettato",

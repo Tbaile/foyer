@@ -5,6 +5,7 @@ import it from '@/locales/it.json';
 
 const datetimeFormats = {
     short: { year: 'numeric', month: 'short', day: 'numeric' },
+    time: { hour: '2-digit', minute: '2-digit' },
     long: {
         year: 'numeric',
         month: 'long',

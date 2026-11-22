@@ -134,5 +134,23 @@
         "allows_photos": "Autorizza foto e video",
         "save": "Salva",
         "allows_data_sharing": "Autorizza la condivisione dei dati con gli sponsor"
+    },
+    "check_in": {
+        "title": "Registrazione ingressi",
+        "search_label": "Cerca partecipanti per nome o azienda",
+        "search_placeholder": "Nome o azienda",
+        "keyboard_hint": "Usa ↑ e ↓ per scegliere, Invio per registrare l'ingresso ed Esc per cancellare.",
+        "type_more": "Digita almeno due lettere per cercare.",
+        "no_results": "Nessun partecipante trovato",
+        "no_results_description": "Controlla l'ortografia o cerca per azienda.",
+        "check_in": "Registra ingresso",
+        "checked_in_at": "Ingresso registrato alle {time} da {name}",
+        "undo_check_in": "Annulla ingresso",
+        "checked_in": "Ingresso di {name} registrato",
+        "undo": "Annulla",
+        "already_checked_in": "Ingresso già registrato",
+        "count": "{count} ingressi su {total}",
+        "exit": "Esci",
+        "confirm_undo": "Conferma annullamento"
     }
 }

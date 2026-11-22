@@ -18,7 +18,11 @@ const appName = import.meta.env.VITE_APP_NAME || 'Foyer';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
-    layout: (name) => (name.startsWith('auth/') ? null : AppLayout),
+    // Sign in and the kiosk desk are full screen, without the menu.
+    layout: (name) =>
+        name.startsWith('auth/') || name.startsWith('kiosk/')
+            ? null
+            : AppLayout,
     withApp: (app, { page }) => {
         // shortcut: locale is read once per page load, add a router 'navigate' listener if a locale switcher is added
         app.use(createAppI18n(page.props.locale));

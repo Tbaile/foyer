@@ -134,5 +134,23 @@
         "allows_photos": "Allows photos and videos",
         "save": "Save",
         "allows_data_sharing": "Allows sharing data with sponsors"
+    },
+    "check_in": {
+        "title": "Check-in",
+        "search_label": "Search attendees by name or company",
+        "search_placeholder": "Name or company",
+        "keyboard_hint": "Use ↑ and ↓ to choose, Enter to check in and Esc to clear.",
+        "type_more": "Type at least two letters to search.",
+        "no_results": "No attendees found",
+        "no_results_description": "Check the spelling, or search by company.",
+        "check_in": "Check in",
+        "checked_in_at": "Checked in at {time} by {name}",
+        "undo_check_in": "Undo check-in",
+        "checked_in": "{name} checked in",
+        "undo": "Undo",
+        "already_checked_in": "Already checked in",
+        "count": "{count} of {total} checked in",
+        "exit": "Exit",
+        "confirm_undo": "Confirm undo"
     }
 }

@@ -22,11 +22,14 @@ const props = defineProps<{
     results: CheckInResult[];
     /** The attendee whose check-in or undo is on its way to the server. */
     busyId: number | null;
+    /** Offer to add a walk-in when no one matches. */
+    canAddWalkIn?: boolean;
 }>();
 
 const emit = defineEmits<{
     checkIn: [attendee: CheckInResult];
     undo: [attendee: CheckInResult];
+    addWalkIn: [];
 }>();
 
 const { t, d } = useI18n();
@@ -77,6 +80,12 @@ function onKeydown(event: KeyboardEvent) {
     } else if (event.key === 'ArrowUp') {
         event.preventDefault();
         moveHighlight(Math.max(highlighted.value - 1, 0));
+    } else if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+        // Ctrl+Enter (⌘+Enter on a Mac): the typed name isn't in the list, add it as a walk-in.
+        event.preventDefault();
+        if (props.canAddWalkIn) {
+            emit('addWalkIn');
+        }
     } else if (event.key === 'Enter') {
         event.preventDefault();
         const attendee = props.results[highlighted.value];
@@ -124,6 +133,9 @@ function onKeydown(event: KeyboardEvent) {
                     ? t('check_in.type_more')
                     : t('check_in.keyboard_hint')
             }}
+            <template v-if="canAddWalkIn && !isTooShort">
+                {{ t('check_in.walk_in_shortcut') }}
+            </template>
         </p>
 
         <NeEmptyState
@@ -132,7 +144,16 @@ function onKeydown(event: KeyboardEvent) {
             :title="t('check_in.no_results')"
             :description="t('check_in.no_results_description')"
             class="mt-8 bg-elevation-0"
-        />
+        >
+            <NeButton
+                v-if="canAddWalkIn"
+                kind="secondary"
+                size="lg"
+                @click="emit('addWalkIn')"
+            >
+                {{ t('check_in.add_walk_in') }}
+            </NeButton>
+        </NeEmptyState>
 
         <ul v-else class="mt-8 space-y-3">
             <li

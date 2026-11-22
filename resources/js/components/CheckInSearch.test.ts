@@ -30,10 +30,11 @@ const giulia: CheckInResult = {
     last_name: 'Rosati',
 };
 
-async function renderSearch(results: CheckInResult[]) {
+async function renderSearch(results: CheckInResult[], canAddWalkIn = false) {
     const search = ref('ros');
     const checkedIn: CheckInResult[] = [];
     const undone: CheckInResult[] = [];
+    const walkIns = { count: 0 };
     const screen = await render(
         () =>
             h(CheckInSearch, {
@@ -42,6 +43,8 @@ async function renderSearch(results: CheckInResult[]) {
                     (search.value = value),
                 results,
                 busyId: null,
+                canAddWalkIn,
+                onAddWalkIn: () => walkIns.count++,
                 onCheckIn: (attendee: CheckInResult) =>
                     checkedIn.push(attendee),
                 onUndo: (attendee: CheckInResult) => undone.push(attendee),
@@ -59,7 +62,7 @@ async function renderSearch(results: CheckInResult[]) {
 
     await screen.getByRole('searchbox').click();
 
-    return { screen, search, checkedIn, undone };
+    return { screen, search, checkedIn, undone, walkIns };
 }
 
 describe('CheckInSearch', () => {
@@ -136,5 +139,22 @@ describe('CheckInSearch', () => {
         await expect
             .element(screen.getByText('No attendees found'))
             .toBeVisible();
+    });
+
+    it('offers to add a walk-in when no one matches', async () => {
+        const { screen, walkIns } = await renderSearch([], true);
+
+        await screen.getByRole('button', { name: 'Add walk-in' }).click();
+
+        expect(walkIns.count).toBe(1);
+    });
+
+    it('adds a walk-in with Ctrl+Enter instead of checking someone in', async () => {
+        const { checkedIn, walkIns } = await renderSearch([mario], true);
+
+        await userEvent.keyboard('{Control>}{Enter}{/Control}');
+
+        expect(walkIns.count).toBe(1);
+        expect(checkedIn).toEqual([]);
     });
 });

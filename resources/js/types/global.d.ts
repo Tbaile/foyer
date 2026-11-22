@@ -33,6 +33,8 @@ declare module '@inertiajs/core' {
             toast?: Toast;
             // What an import of attendees changed, see AttendeeImportController::store()
             importResult?: ImportResult;
+            // The walk-in just added and checked in at the desk, see CheckInController::storeWalkIn()
+            checkedIn?: { id: number; first_name: string; last_name: string };
         };
     }
 }

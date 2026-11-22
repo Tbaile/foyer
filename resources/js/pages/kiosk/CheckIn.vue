@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import { faArrowLeft, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
+import {
+    faArrowLeft,
+    faCircleCheck,
+    faCirclePlus,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { Head, router } from '@inertiajs/vue3';
+import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import {
     NeButton,
     NeHeading,
@@ -12,11 +16,14 @@ import { useDebounceFn, useTimeoutFn } from '@vueuse/core';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import AppDrawer from '@/components/AppDrawer.vue';
+import AttendeeForm from '@/components/AttendeeForm.vue';
 import type { CheckInResult } from '@/components/CheckInSearch.vue';
 import CheckInSearch from '@/components/CheckInSearch.vue';
 import { useUpdatingIndicator } from '@/composables/useUpdatingIndicator';
 import { dashboard } from '@/routes';
 import { destroy, index, store } from '@/routes/check-in';
+import { store as storeWalkIn } from '@/routes/check-in/walk-ins';
 
 const props = defineProps<{
     search: string;
@@ -60,8 +67,10 @@ function onType() {
     loadAfterTyping();
 }
 
+type CheckedIn = Pick<CheckInResult, 'id' | 'first_name' | 'last_name'>;
+
 // The last check-in, offered for undo for a few seconds.
-const lastCheckedIn = ref<CheckInResult | null>(null);
+const lastCheckedIn = ref<CheckedIn | null>(null);
 const undoTimer = useTimeoutFn(() => (lastCheckedIn.value = null), 10_000, {
     immediate: false,
 });
@@ -87,7 +96,7 @@ function checkIn(attendee: CheckInResult) {
     });
 }
 
-function undo(attendee: CheckInResult) {
+function undo(attendee: CheckedIn) {
     busyId.value = attendee.id;
 
     router.visit(destroy(attendee.id), {
@@ -104,6 +113,57 @@ function undo(attendee: CheckInResult) {
             searchField.value?.focus();
         },
     });
+}
+
+// Someone not in the Eventbrite export: added from the desk and checked in at once.
+const canAddWalkIn =
+    usePage().props.auth.permissions.includes('attendees.edit');
+const isWalkInShown = ref(false);
+const walkInForm = useForm({
+    first_name: '',
+    last_name: '',
+    email: '',
+    company: '',
+    job_role: '',
+    is_sponsor: false,
+    allows_photos: false,
+    allows_data_sharing: false,
+});
+
+const capitalize = (word: string) =>
+    word.charAt(0).toLocaleUpperCase() + word.slice(1);
+
+function openWalkIn() {
+    // The desk searches by surname first, so the first word typed is the surname.
+    const [lastName = '', ...firstNames] = term.value.trim().split(/\s+/);
+    walkInForm.reset();
+    walkInForm.clearErrors();
+    walkInForm.last_name = capitalize(lastName);
+    walkInForm.first_name = firstNames.map(capitalize).join(' ');
+    isWalkInShown.value = true;
+}
+
+function addWalkIn() {
+    walkInForm
+        .transform((data) => ({
+            ...data,
+            company: data.company || null,
+            job_role: data.job_role || null,
+        }))
+        .post(storeWalkIn().url, {
+            preserveState: true,
+            preserveScroll: true,
+            onFlash: (flash) => {
+                if (flash.checkedIn) {
+                    lastCheckedIn.value = flash.checkedIn;
+                    undoTimer.start();
+                }
+            },
+            onSuccess: () => {
+                isWalkInShown.value = false;
+                term.value = '';
+            },
+        });
 }
 </script>
 
@@ -131,6 +191,19 @@ function undo(attendee: CheckInResult) {
                         })
                     }}
                 </p>
+                <NeButton
+                    v-if="canAddWalkIn"
+                    kind="secondary"
+                    @click="openWalkIn"
+                >
+                    <template #prefix>
+                        <FontAwesomeIcon
+                            :icon="faCirclePlus"
+                            aria-hidden="true"
+                        />
+                    </template>
+                    {{ t('check_in.add_walk_in') }}
+                </NeButton>
                 <NeButton kind="tertiary" @click="router.visit(dashboard())">
                     <template #prefix>
                         <FontAwesomeIcon
@@ -156,7 +229,9 @@ function undo(attendee: CheckInResult) {
                 v-model="term"
                 :results="results"
                 :busy-id="busyId"
+                :can-add-walk-in="canAddWalkIn"
                 @update:model-value="onType"
+                @add-walk-in="openWalkIn"
                 @check-in="checkIn"
                 @undo="undo"
             />
@@ -187,5 +262,43 @@ function undo(attendee: CheckInResult) {
                 {{ t('check_in.undo') }}
             </NeButton>
         </div>
+
+        <AppDrawer
+            :is-shown="isWalkInShown"
+            :title="t('check_in.add_walk_in')"
+            @close="isWalkInShown = false"
+            @closed="searchField?.focus()"
+        >
+            <p class="mb-6 text-tertiary-neutral">
+                {{ t('check_in.walk_in_description') }}
+            </p>
+            <AttendeeForm
+                id="walk-in-form"
+                v-model:fields="walkInForm"
+                :errors="walkInForm.errors"
+                :disabled="walkInForm.processing"
+                @submit="addWalkIn"
+            />
+            <template #footer>
+                <NeButton
+                    kind="tertiary"
+                    size="lg"
+                    :disabled="walkInForm.processing"
+                    @click="isWalkInShown = false"
+                >
+                    {{ t('common.cancel') }}
+                </NeButton>
+                <NeButton
+                    type="submit"
+                    form="walk-in-form"
+                    kind="primary"
+                    size="lg"
+                    :disabled="walkInForm.processing"
+                    :loading="walkInForm.processing"
+                >
+                    {{ t('check_in.add_and_check_in') }}
+                </NeButton>
+            </template>
+        </AppDrawer>
     </div>
 </template>

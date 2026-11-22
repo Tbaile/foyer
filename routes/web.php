@@ -42,6 +42,9 @@ Route::middleware('auth')->group(function () {
             Route::get('check-in', [CheckInController::class, 'index'])->name('check-in.index');
             Route::post('attendees/{attendee}/check-in', [CheckInController::class, 'store'])->name('check-in.store');
             Route::delete('attendees/{attendee}/check-in', [CheckInController::class, 'destroy'])->name('check-in.destroy');
+            Route::post('check-in/walk-ins', [CheckInController::class, 'storeWalkIn'])
+                ->name('check-in.walk-ins.store')
+                ->middleware('can:'.Permission::EditAttendees->value);
         });
 
         Route::resource('users', UserController::class)

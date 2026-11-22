@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Attendees\CheckInAttendeeAction;
+use App\Actions\Attendees\CheckInWalkInAction;
 use App\Actions\Attendees\UndoCheckInAction;
 use App\Exceptions\AlreadyCheckedInException;
+use App\Http\Requests\AttendeeRequest;
 use App\Http\Requests\SearchAttendeesRequest;
 use App\Models\Attendee;
 use Illuminate\Http\RedirectResponse;
@@ -56,6 +58,28 @@ class CheckInController extends Controller
         }
 
         // The desk is ready for the next person: the search starts empty.
+        return to_route('check-in.index');
+    }
+
+    /**
+     * Add a walk-in and check them in, then offer the undo as after any check-in.
+     */
+    public function storeWalkIn(AttendeeRequest $request, CheckInWalkInAction $checkInWalkIn): RedirectResponse
+    {
+        $attendee = $checkInWalkIn->handle(
+            $request->user(),
+            $request->validated('first_name'),
+            $request->validated('last_name'),
+            $request->validated('email'),
+            $request->validated('company'),
+            $request->validated('job_role'),
+            $request->boolean('is_sponsor'),
+            $request->boolean('allows_photos'),
+            $request->boolean('allows_data_sharing'),
+        );
+
+        Inertia::flash('checkedIn', $attendee->only(['id', 'first_name', 'last_name']));
+
         return to_route('check-in.index');
     }
 

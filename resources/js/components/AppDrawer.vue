@@ -14,7 +14,8 @@ import { useI18n } from 'vue-i18n';
 
 defineProps<{ isShown: boolean; title: string }>();
 
-const emit = defineEmits<{ close: [] }>();
+// `closed` fires once the panel has slid out and focus is back where it was before opening.
+const emit = defineEmits<{ close: []; closed: [] }>();
 
 const { t } = useI18n();
 
@@ -31,7 +32,7 @@ function focusFirstField() {
 </script>
 
 <template>
-    <TransitionRoot :show="isShown" as="template">
+    <TransitionRoot :show="isShown" as="template" @after-leave="emit('closed')">
         <Dialog class="relative z-50" @close="emit('close')">
             <TransitionChild
                 as="template"

@@ -161,6 +161,10 @@
         "already_checked_in": "Ingresso già registrato",
         "count": "{count} ingressi su {total}",
         "exit": "Esci",
-        "confirm_undo": "Conferma annullamento"
+        "confirm_undo": "Conferma annullamento",
+        "add_walk_in": "Aggiungi partecipante",
+        "walk_in_description": "Una persona che non è nell'export di Eventbrite. Chiedile i consensi prima di spuntarli. L'ingresso viene registrato appena la aggiungi.",
+        "add_and_check_in": "Aggiungi e registra ingresso",
+        "walk_in_shortcut": "Ctrl+Invio aggiunge il nome come nuovo partecipante."
     }
 }

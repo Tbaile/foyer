@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\Attendees\CheckInAttendeeAction;
+use App\Actions\Attendees\CheckInWalkInAction;
 use App\Actions\Attendees\UndoCheckInAction;
 use App\Exceptions\AlreadyCheckedInException;
 use App\Models\Attendee;
@@ -80,4 +81,31 @@ it('takes back a check-in', function () {
         ->from(route('check-in.index'))
         ->delete(route('check-in.destroy', $attendee))
         ->assertRedirect(route('check-in.index'));
+});
+
+it('adds a walk-in from the desk and offers to undo the check-in', function () {
+    $staff = User::factory()->create();
+    $this->mock(CheckInWalkInAction::class)
+        ->shouldReceive('handle')
+        ->once()
+        ->with(Mockery::on(fn (User $by): bool => $by->is($staff)), 'Mario', 'Rossi', 'mario@example.com', null, null, false, true, false)
+        ->andReturn(Attendee::factory()->make(['id' => 7, 'first_name' => 'Mario', 'last_name' => 'Rossi']));
+
+    $this->actingAs($staff)
+        ->post(route('check-in.walk-ins.store'), [
+            'first_name' => 'Mario',
+            'last_name' => 'Rossi',
+            'email' => 'mario@example.com',
+            'is_sponsor' => false,
+            'allows_photos' => true,
+            'allows_data_sharing' => false,
+        ])
+        ->assertRedirect(route('check-in.index'))
+        ->assertInertiaFlash('checkedIn', ['id' => 7, 'first_name' => 'Mario', 'last_name' => 'Rossi']);
+});
+
+it('requires the walk-in details', function () {
+    $this->actingAs(User::factory()->create())
+        ->post(route('check-in.walk-ins.store'), ['first_name' => 'Mario'])
+        ->assertSessionHasErrors(['last_name', 'email']);
 });

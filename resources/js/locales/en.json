@@ -161,6 +161,10 @@
         "already_checked_in": "Already checked in",
         "count": "{count} of {total} checked in",
         "exit": "Exit",
-        "confirm_undo": "Confirm undo"
+        "confirm_undo": "Confirm undo",
+        "add_walk_in": "Add walk-in",
+        "walk_in_description": "Someone who isn't in the Eventbrite export. Ask them before ticking the consents. They are checked in as soon as they are added.",
+        "add_and_check_in": "Add and check in",
+        "walk_in_shortcut": "Ctrl+Enter adds the name as a walk-in."
     }
 }

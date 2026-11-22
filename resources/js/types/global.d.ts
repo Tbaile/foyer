@@ -1,5 +1,6 @@
 import type { Directive } from 'vue';
 import type { Toast } from '@/composables/useToasts';
+import type { ImportResult } from '@/types/attendees';
 import type { Auth } from '@/types/auth';
 import type { DatetimeSchema, MessageSchema, NumberSchema } from '@/i18n';
 
@@ -30,6 +31,8 @@ declare module '@inertiajs/core' {
             temporaryPassword?: { name: string; password: string };
             // Flashed by controllers after an action, shown by AppLayout
             toast?: Toast;
+            // What an import of attendees changed, see AttendeeImportController::store()
+            importResult?: ImportResult;
         };
     }
 }

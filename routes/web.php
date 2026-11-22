@@ -2,6 +2,7 @@
 
 use App\Enums\Permission;
 use App\Http\Controllers\AttendeeController;
+use App\Http\Controllers\AttendeeImportController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CheckInController;
@@ -27,6 +28,9 @@ Route::middleware('auth')->group(function () {
         Route::get('attendees', [AttendeeController::class, 'index'])
             ->name('attendees.index')
             ->middleware('can:'.Permission::ViewAttendees->value);
+        Route::post('attendees/import', [AttendeeImportController::class, 'store'])
+            ->name('attendees.import')
+            ->middleware('can:'.Permission::ImportAttendees->value);
         Route::resource('attendees', AttendeeController::class)
             ->only(['store', 'update'])
             ->middleware('can:'.Permission::EditAttendees->value);

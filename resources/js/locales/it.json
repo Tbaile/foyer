@@ -133,7 +133,17 @@
         "is_sponsor": "Sponsor",
         "allows_photos": "Autorizza foto e video",
         "save": "Salva",
-        "allows_data_sharing": "Autorizza la condivisione dei dati con gli sponsor"
+        "allows_data_sharing": "Autorizza la condivisione dei dati con gli sponsor",
+        "import": "Importa partecipanti",
+        "import_description": "Importa i partecipanti dall'export di Eventbrite, rivisto come file CSV. I partecipanti già importati vengono aggiornati e i loro ingressi restano come sono.",
+        "import_file": "File CSV",
+        "import_columns": "Colonne: order_number, first_name, last_name, email, eventbrite_attendee_id, job_role, company, e true o false in allows_photos, allows_data_sharing e is_sponsor.",
+        "import_dropzone": "Trascina qui il file CSV o fai clic per sceglierlo",
+        "import_done": "Importazione completata",
+        "import_summary": "Aggiunti: {created}. Aggiornati: {updated}. Invariati: {unchanged}.",
+        "import_errors": "{count} riga non importata | {count} righe non importate",
+        "import_errors_description": "Correggi queste righe nel file e importalo di nuovo: le righe già importate vengono solo aggiornate.",
+        "import_error_row": "Riga {row}: {message}"
     },
     "check_in": {
         "title": "Registrazione ingressi",

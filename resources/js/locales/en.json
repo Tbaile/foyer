@@ -133,7 +133,17 @@
         "is_sponsor": "Sponsor",
         "allows_photos": "Allows photos and videos",
         "save": "Save",
-        "allows_data_sharing": "Allows sharing data with sponsors"
+        "allows_data_sharing": "Allows sharing data with sponsors",
+        "import": "Import attendees",
+        "import_description": "Import the attendees from the Eventbrite export, revised as a CSV file. Attendees already imported are updated, and their check-ins stay as they are.",
+        "import_file": "CSV file",
+        "import_columns": "Columns: order_number, first_name, last_name, email, eventbrite_attendee_id, job_role, company, and true or false in allows_photos, allows_data_sharing and is_sponsor.",
+        "import_dropzone": "Drop the CSV file here, or click to choose it",
+        "import_done": "Import completed",
+        "import_summary": "Added: {created}. Updated: {updated}. Unchanged: {unchanged}.",
+        "import_errors": "{count} row not imported | {count} rows not imported",
+        "import_errors_description": "Fix these rows in the file and import it again: the rows already imported are only updated.",
+        "import_error_row": "Row {row}: {message}"
     },
     "check_in": {
         "title": "Check-in",

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+    faCircleArrowUp,
     faCirclePlus,
     faIdBadge,
     faMagnifyingGlass,
@@ -19,7 +20,9 @@ import {
     NeDropdown,
     NeDropdownFilterV2,
     NeEmptyState,
+    NeFileInput,
     NeHeading,
+    NeInlineNotification,
     NeModal,
     NePaginator,
     NeSpinner,
@@ -39,7 +42,14 @@ import { useI18n } from 'vue-i18n';
 import AppDrawer from '@/components/AppDrawer.vue';
 import { useUpdatingIndicator } from '@/composables/useUpdatingIndicator';
 import { dropdownIcon } from '@/lib/dropdown';
-import { destroy, index, store, update } from '@/routes/attendees';
+import {
+    destroy,
+    importMethod,
+    index,
+    store,
+    update,
+} from '@/routes/attendees';
+import type { ImportResult } from '@/types';
 
 type ListedAttendee = {
     id: number;
@@ -71,6 +81,7 @@ const { t } = useI18n();
 const permissions = usePage().props.auth.permissions;
 const canEdit = permissions.includes('attendees.edit');
 const canDelete = permissions.includes('attendees.delete');
+const canImport = permissions.includes('attendees.import');
 
 const typeOptions = computed<NeDropdownFilterV2Option[]>(() =>
     (['guest', 'sponsor'] as const).map((type) => ({
@@ -168,6 +179,27 @@ const form = useForm({
     allows_data_sharing: false,
 });
 
+const isImportShown = ref(false);
+const importForm = useForm<{ file: File | null }>({ file: null });
+// Kept until the drawer opens again, so the admin can read which rows to fix.
+const importResult = ref<ImportResult | null>(null);
+
+function openImport() {
+    importForm.reset();
+    importForm.clearErrors();
+    importResult.value = null;
+    isImportShown.value = true;
+}
+
+function importFile() {
+    importForm.post(importMethod().url, {
+        preserveState: true,
+        preserveScroll: true,
+        onFlash: (flash) => (importResult.value = flash.importResult ?? null),
+        onSuccess: () => importForm.reset(),
+    });
+}
+
 function openDrawer(attendee: ListedAttendee | null) {
     editedAttendee.value = attendee;
     form.defaults({
@@ -250,19 +282,40 @@ function rowActions(attendee: ListedAttendee): NeDropdownItem[] {
             <p class="max-w-2xl text-tertiary-neutral">
                 {{ t('attendees.description') }}
             </p>
-            <!-- With no attendee yet, the button is only in the empty state, to keep one primary button. -->
-            <NeButton
-                v-if="canEdit && !hasNoAttendees"
-                kind="primary"
-                size="lg"
-                class="mt-2 justify-self-start @lg:mt-0"
-                @click="openDrawer(null)"
+            <!-- With no attendee yet, the buttons are only in the empty state, to keep one primary button. -->
+            <div
+                v-if="!hasNoAttendees"
+                class="mt-2 flex flex-wrap gap-3 justify-self-start @lg:mt-0"
             >
-                <template #prefix>
-                    <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
-                </template>
-                {{ t('attendees.add') }}
-            </NeButton>
+                <NeButton
+                    v-if="canImport"
+                    kind="secondary"
+                    size="lg"
+                    @click="openImport"
+                >
+                    <template #prefix>
+                        <FontAwesomeIcon
+                            :icon="faCircleArrowUp"
+                            aria-hidden="true"
+                        />
+                    </template>
+                    {{ t('attendees.import') }}
+                </NeButton>
+                <NeButton
+                    v-if="canEdit"
+                    kind="primary"
+                    size="lg"
+                    @click="openDrawer(null)"
+                >
+                    <template #prefix>
+                        <FontAwesomeIcon
+                            :icon="faCirclePlus"
+                            aria-hidden="true"
+                        />
+                    </template>
+                    {{ t('attendees.add') }}
+                </NeButton>
+            </div>
         </div>
         <div class="mb-6 flex flex-wrap items-center gap-4">
             <NeTextInput
@@ -321,17 +374,37 @@ function rowActions(attendee: ListedAttendee): NeDropdownItem[] {
             :title="t('attendees.no_attendees')"
             class="bg-elevation-0"
         >
-            <NeButton
-                v-if="canEdit"
-                kind="primary"
-                size="lg"
-                @click="openDrawer(null)"
-            >
-                <template #prefix>
-                    <FontAwesomeIcon :icon="faCirclePlus" aria-hidden="true" />
-                </template>
-                {{ t('attendees.add') }}
-            </NeButton>
+            <!-- Importing fills the list, so it's the primary action for whoever can do it. -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <NeButton
+                    v-if="canImport"
+                    kind="primary"
+                    size="lg"
+                    @click="openImport"
+                >
+                    <template #prefix>
+                        <FontAwesomeIcon
+                            :icon="faCircleArrowUp"
+                            aria-hidden="true"
+                        />
+                    </template>
+                    {{ t('attendees.import') }}
+                </NeButton>
+                <NeButton
+                    v-if="canEdit"
+                    :kind="canImport ? 'secondary' : 'primary'"
+                    size="lg"
+                    @click="openDrawer(null)"
+                >
+                    <template #prefix>
+                        <FontAwesomeIcon
+                            :icon="faCirclePlus"
+                            aria-hidden="true"
+                        />
+                    </template>
+                    {{ t('attendees.add') }}
+                </NeButton>
+            </div>
         </NeEmptyState>
         <NeEmptyState
             v-else-if="attendees.total === 0"
@@ -546,5 +619,87 @@ function rowActions(attendee: ListedAttendee): NeDropdownItem[] {
                 }}
             </p>
         </NeModal>
+
+        <AppDrawer
+            :is-shown="isImportShown"
+            :title="t('attendees.import')"
+            @close="isImportShown = false"
+        >
+            <form
+                id="import-form"
+                class="space-y-6"
+                @submit.prevent="importFile"
+            >
+                <p class="text-tertiary-neutral">
+                    {{ t('attendees.import_description') }}
+                </p>
+                <NeFileInput
+                    v-model="importForm.file"
+                    :label="t('attendees.import_file')"
+                    :helper-text="t('attendees.import_columns')"
+                    :dropzone-label="t('attendees.import_dropzone')"
+                    accept=".csv,text/csv"
+                    :invalid-message="importForm.errors.file"
+                    :show-progress="importForm.processing"
+                    :progress="importForm.progress?.percentage ?? 0"
+                />
+                <template v-if="importResult">
+                    <NeInlineNotification
+                        kind="success"
+                        :title="t('attendees.import_done')"
+                        :description="
+                            t('attendees.import_summary', importResult)
+                        "
+                    />
+                    <div v-if="importResult.errors.length > 0">
+                        <NeInlineNotification
+                            kind="warning"
+                            :title="
+                                t(
+                                    'attendees.import_errors',
+                                    importResult.errors.length,
+                                )
+                            "
+                            :description="
+                                t('attendees.import_errors_description')
+                            "
+                        />
+                        <ul class="mt-3 space-y-1 text-sm">
+                            <li
+                                v-for="error in importResult.errors"
+                                :key="error.row"
+                            >
+                                {{
+                                    t('attendees.import_error_row', {
+                                        row: error.row,
+                                        message: error.message,
+                                    })
+                                }}
+                            </li>
+                        </ul>
+                    </div>
+                </template>
+            </form>
+            <template #footer>
+                <NeButton
+                    kind="tertiary"
+                    size="lg"
+                    :disabled="importForm.processing"
+                    @click="isImportShown = false"
+                >
+                    {{ importResult ? t('common.close') : t('common.cancel') }}
+                </NeButton>
+                <NeButton
+                    type="submit"
+                    form="import-form"
+                    kind="primary"
+                    size="lg"
+                    :disabled="importForm.processing || !importForm.file"
+                    :loading="importForm.processing"
+                >
+                    {{ t('attendees.import') }}
+                </NeButton>
+            </template>
+        </AppDrawer>
     </div>
 </template>

@@ -13,6 +13,8 @@ use RuntimeException;
  * Fills the app with sample data for local development, on a fresh database:
  * `php artisan migrate:fresh --seed --seeder=DevSeeder`.
  * Every sample user signs in with the password "password".
+ * These always exist, to try each kind of person: the staff user staff@example.com,
+ * and the attendees attendee@example.com (a guest) and sponsor@example.com, not checked in.
  */
 class DevSeeder extends Seeder
 {
@@ -28,7 +30,14 @@ class DevSeeder extends Seeder
             throw new RuntimeException('DevSeeder seeds users with a known password and cannot run in production.');
         }
 
+        // Italian sample data, like the real attendees of the event.
+        config(['app.faker_locale' => 'it_IT']);
+
         $this->call(DatabaseSeeder::class);
+
+        $this->seedUser('Stefano Staff', 'staff@example.com', Role::Staff);
+        Attendee::factory()->create(['first_name' => 'Paola', 'last_name' => 'Partecipante', 'email' => 'attendee@example.com']);
+        Attendee::factory()->sponsor()->create(['first_name' => 'Sandro', 'last_name' => 'Sponsor', 'email' => 'sponsor@example.com']);
 
         $this->seedUser('Giulia Bianchi', 'giulia.bianchi@example.com', Role::Admin);
         $this->seedUser('Luca Ferrari', 'luca.ferrari@example.com', Role::Admin, mustChangePassword: true);

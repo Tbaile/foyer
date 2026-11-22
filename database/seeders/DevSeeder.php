@@ -12,9 +12,9 @@ use RuntimeException;
 /**
  * Fills the app with sample data for local development, on a fresh database:
  * `php artisan migrate:fresh --seed --seeder=DevSeeder`.
- * Every sample user signs in with the password "password".
- * These always exist, to try each kind of person: the staff user staff@example.com,
- * and the attendees attendee@example.com (a guest) and sponsor@example.com, not checked in.
+ * One user per role, to see what each one can do: the super-admin of ADMIN_EMAIL and ADMIN_PASSWORD in .env,
+ * and admin@example.com and staff@example.com with the password "password".
+ * The attendees attendee@example.com (a guest) and sponsor@example.com always exist, not checked in.
  */
 class DevSeeder extends Seeder
 {
@@ -35,37 +35,30 @@ class DevSeeder extends Seeder
 
         $this->call(DatabaseSeeder::class);
 
-        $this->seedUser('Stefano Staff', 'staff@example.com', Role::Staff);
+        $this->seedUser('Alessia Admin', 'admin@example.com', Role::Admin);
+        $staff = $this->seedUser('Stefano Staff', 'staff@example.com', Role::Staff);
+
+        // One attendee of each kind: guest or sponsor, checked in or not, imported or walk-in;
+        // then the refused consents, which change nothing else. Import the sample CSV for more.
         Attendee::factory()->create(['first_name' => 'Paola', 'last_name' => 'Partecipante', 'email' => 'attendee@example.com']);
         Attendee::factory()->sponsor()->create(['first_name' => 'Sandro', 'last_name' => 'Sponsor', 'email' => 'sponsor@example.com']);
-
-        $this->seedUser('Giulia Bianchi', 'giulia.bianchi@example.com', Role::Admin);
-        $this->seedUser('Luca Ferrari', 'luca.ferrari@example.com', Role::Admin, mustChangePassword: true);
-
-        $this->seedUser('Marco Rossi', 'marco.rossi@example.com', Role::Staff);
-        $this->seedUser('Sara Romano', 'sara.romano@example.com', Role::Staff, mustChangePassword: true);
-
-        foreach (['Francesca Colombo', 'Alessandro Ricci', 'Chiara Marino', 'Matteo Greco', 'Elena Bruno', 'Davide Gallo', 'Martina Conti', 'Simone De Luca', 'Valentina Costa', 'Andrea Fontana'] as $name) {
-            $this->seedUser($name, str($name)->lower()->replace(' ', '.')->append('@example.com'), Role::Staff);
-        }
-
-        $staff = User::where('role', Role::Staff)->get();
-
-        Attendee::factory(150)->create();
-        Attendee::factory(10)->create(['allows_photos' => false]);
-        Attendee::factory(30)->create(['allows_data_sharing' => false]);
-        Attendee::factory(8)->sponsor()->create();
-        Attendee::factory(5)->walkIn()->checkedIn($staff->random())->create();
-        Attendee::factory(40)->sequence(fn () => ['checked_in_by' => $staff->random()->id])->checkedIn()->create();
+        Attendee::factory()->checkedIn($staff)->create();
+        Attendee::factory()->sponsor()->checkedIn($staff)->create();
+        Attendee::factory()->walkIn()->create();
+        Attendee::factory()->walkIn()->sponsor()->create();
+        Attendee::factory()->walkIn()->checkedIn($staff)->create();
+        Attendee::factory()->walkIn()->sponsor()->checkedIn($staff)->create();
+        Attendee::factory()->create(['allows_photos' => false]);
+        Attendee::factory()->create(['allows_data_sharing' => false]);
+        Attendee::factory()->create(['allows_photos' => false, 'allows_data_sharing' => false]);
     }
 
-    private function seedUser(string $name, string $email, Role $role, bool $mustChangePassword = false): void
+    private function seedUser(string $name, string $email, Role $role): User
     {
-        User::factory()->create([
+        return User::factory()->create([
             'name' => $name,
             'email' => $email,
             'role' => $role,
-            'must_change_password' => $mustChangePassword,
         ]);
     }
 }

@@ -6,7 +6,6 @@
 *.md diff=markdown
 *.php diff=php
 
-CHANGELOG.md export-ignore
 README.md export-ignore
 
 # Sample exports keep their CRLF line endings, as Eventbrite writes them.

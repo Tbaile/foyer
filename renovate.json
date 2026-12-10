@@ -1,24 +1,25 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["config:best-practices", ":automergeMinor"],
+    "extends": ["config:best-practices", ":automergeMinor", "group:allNonMajor", "schedule:weekly"],
     "ignorePresets": [":pinDevDependencies"],
-    "rangeStrategy": "replace",
+    "rangeStrategy": "update-lockfile",
     "prCreation": "not-pending",
     "automergeType": "branch",
     "lockFileMaintenance": {
-        "enabled": true,
-        "automerge": true
+        "enabled": false
     },
     "osvVulnerabilityAlerts": true,
     "packageRules": [
         {
             "description": "vite-plus pins vitest to an exact version, so @vitest/browser-playwright must move with it",
             "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core", "@vitest/browser-playwright"],
+            "matchUpdateTypes": ["major"],
             "groupName": "vite-plus"
         },
         {
-            "description": "Pest's parallel runner breaks on paratest 7.28 (array test filenames), so paratest moves with Pest",
+            "description": "Pest pins the paratest and PHPUnit versions it runs with, so paratest moves with Pest",
             "matchPackageNames": ["pestphp/**", "brianium/paratest"],
+            "matchUpdateTypes": ["major"],
             "groupName": "pest"
         },
         {
@@ -26,6 +27,11 @@
             "matchDepTypes": ["packageManager"],
             "matchPackageNames": ["npm"],
             "enabled": false
+        },
+        {
+            "description": "compose.yaml only runs the local dev database, `docker compose pull` refreshes its tag",
+            "matchManagers": ["docker-compose"],
+            "pinDigests": false
         }
     ]
 }

@@ -1,7 +1,7 @@
 # Local dev database. Credentials come from Laravel's .env, which Compose reads automatically.
 services:
   pgsql:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     ports:
       - "${DB_PORT:-5432}:5432"
     environment:

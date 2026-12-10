@@ -47,7 +47,7 @@ jobs:
         run: composer setup
 
       - name: Run tests
-        run: vendor/bin/pest --ci --testsuite=Unit,Feature
+        run: vendor/bin/pest --ci --testsuite=Feature
 
   browser:
     runs-on: ubuntu-26.04

@@ -23,6 +23,11 @@
             "groupName": "pest"
         },
         {
+            "description": "vue-tsc and typescript-eslint don't support TypeScript 7 yet",
+            "matchPackageNames": ["typescript"],
+            "allowedVersions": "<7"
+        },
+        {
             "description": "npm follows the version bundled with the Node in .nvmrc",
             "matchDepTypes": ["packageManager"],
             "matchPackageNames": ["npm"],

@@ -28,12 +28,6 @@
             "allowedVersions": "<7"
         },
         {
-            "description": "npm follows the version bundled with the Node in .nvmrc",
-            "matchDepTypes": ["packageManager"],
-            "matchPackageNames": ["npm"],
-            "enabled": false
-        },
-        {
             "description": "compose.yaml only runs the local dev database, `docker compose pull` refreshes its tag",
             "matchManagers": ["docker-compose"],
             "pinDigests": false
